@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { useEffect } from 'react';
 
@@ -28,6 +29,7 @@ const secretCode = [
 // Faíscas nos botões pixel, transição de batalha nos links internos (na mesma
 // página e entre páginas) e o código secreto que liga o filtro de CRT.
 export function RetroEffects() {
+  const t = useTranslation();
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0) return;
@@ -90,7 +92,9 @@ export function RetroEffects() {
       popText(
         window.innerWidth / 2,
         window.innerHeight / 2,
-        enabled ? 'Modo CRT ligado' : 'Modo CRT desligado',
+        enabled
+          ? t('CRT mode on', 'Modo CRT ligado')
+          : t('CRT mode off', 'Modo CRT desligado'),
       );
     };
 
@@ -109,7 +113,7 @@ export function RetroEffects() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pageshow', onPageShow);
     };
-  }, []);
+  }, [t]);
 
   return null;
 }

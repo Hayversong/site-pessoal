@@ -1,3 +1,5 @@
+'use client';
+import { useTranslation } from '@/components/language';
 import { ScrollText } from 'lucide-react';
 
 import { ProjectLinks } from '@/components/portfolio/project-links';
@@ -5,6 +7,7 @@ import {
   getProjectKind,
   getProjectNumber,
   statusTone,
+  statusLabel,
   type Project,
 } from '@/data/projects';
 
@@ -13,9 +16,10 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const t = useTranslation();
   const number = getProjectNumber(project);
   const titleId = `missao-${project.id}`;
-  const kind = getProjectKind(project);
+  const kind = getProjectKind(project, t);
 
   return (
     <article
@@ -30,7 +34,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span className="quest-pointer" aria-hidden="true">
               ▶
             </span>
-            Missão {number}
+            {t('Mission', 'Missão')} {number}
             <span className="quest-kind">{kind}</span>
           </p>
           <p
@@ -39,7 +43,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           >
             <span className="quest-status-mark" aria-hidden="true" />
             <span className="sr-only">Status: </span>
-            {project.status}
+            {statusLabel(project.status, t)}
           </p>
         </header>
 
@@ -54,8 +58,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </p>
 
             <div className="mt-6">
-              <p className="quest-label">Itens</p>
-              <ul className="quest-items" aria-label="Tecnologias">
+              <p className="quest-label">{t('Items', 'Itens')}</p>
+              <ul
+                className="quest-items"
+                aria-label={t('Technologies', 'Tecnologias')}
+              >
                 {project.technologies.map((technology) => (
                   <li key={technology} className="quest-item">
                     {technology}
@@ -68,29 +75,37 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <ProjectLinks project={project} className="contents" />
               <a
                 href={`/missoes/${project.id}`}
-                aria-label={`Ler o diário da missão ${project.title}`}
+                aria-label={t(
+                  `Read the mission log for ${project.title}`,
+                  `Ler o diário da missão ${project.title}`,
+                )}
                 className="pixel-btn"
                 data-variant="ghost"
               >
                 <ScrollText aria-hidden="true" />
-                Diário da missão
+                {t('Mission log', 'Diário da missão')}
               </a>
             </div>
           </div>
 
           <details className="quest-log">
             <summary className="quest-log-toggle">
-              <span>Objetivos e recompensa</span>
+              <span>
+                {t('Objectives and reward', 'Objetivos e recompensa')}
+              </span>
               <span className="quest-log-arrow" aria-hidden="true">
                 ▼
               </span>
             </summary>
             <div className="quest-log-content">
               <h4 className="quest-label" data-mark="primary">
-                Objetivos
+                {t('Objectives', 'Objetivos')}
               </h4>
               <p className="mt-1 text-xs text-muted-foreground">
-                O que este projeto demonstra
+                {t(
+                  'What this project demonstrates',
+                  'O que este projeto demonstra',
+                )}
               </p>
               <ul className="mt-4 grid gap-3">
                 {project.highlights.map((highlight) => (
@@ -108,10 +123,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
               <div className="quest-reward">
                 <h4 className="quest-label" data-mark="xp">
-                  Recompensa
+                  {t('Reward', 'Recompensa')}
                 </h4>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Principal aprendizado
+                  {t('Key takeaway', 'Principal aprendizado')}
                 </p>
                 <p className="mt-2 text-sm leading-6 text-foreground/85">
                   {project.learning}

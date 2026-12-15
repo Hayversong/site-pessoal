@@ -1,3 +1,5 @@
+'use client';
+import { useTranslation } from '@/components/language';
 import { ArrowUpRight, Code2, Joystick, Play } from 'lucide-react';
 
 import type { Project } from '@/data/projects';
@@ -9,6 +11,7 @@ type ProjectLinksProps = {
 
 // Demo, código e itch.io. O primeiro link disponível é o principal; os outros ficam como secundários.
 export function ProjectLinks({ project, className }: ProjectLinksProps) {
+  const t = useTranslation();
   if (!project.demoUrl && !project.repository && !project.itchUrl) return null;
 
   return (
@@ -18,11 +21,14 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           href={project.demoUrl}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Abrir a demo do projeto ${project.title}`}
+          aria-label={t(
+            `Open the ${project.title} demo`,
+            `Abrir a demo do projeto ${project.title}`,
+          )}
           className="pixel-btn"
         >
           <Play aria-hidden="true" />
-          Ver demo
+          {t('View demo', 'Ver demo')}
           <ArrowUpRight aria-hidden="true" />
         </a>
       ) : null}
@@ -32,12 +38,15 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           href={project.repository}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Explorar o código do projeto ${project.title} no GitHub`}
+          aria-label={t(
+            `Explore the source code for ${project.title} on GitHub`,
+            `Explorar o código do projeto ${project.title} no GitHub`,
+          )}
           className="pixel-btn"
           data-variant={project.demoUrl ? 'ghost' : undefined}
         >
           <Code2 aria-hidden="true" />
-          Explorar código
+          {t('View code', 'Explorar código')}
           <ArrowUpRight aria-hidden="true" />
         </a>
       ) : null}
@@ -47,14 +56,17 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           href={project.itchUrl}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Jogar ${project.title} no itch.io`}
+          aria-label={t(
+            `Play ${project.title} on itch.io`,
+            `Jogar ${project.title} no itch.io`,
+          )}
           className="pixel-btn"
           data-variant={
             project.demoUrl || project.repository ? 'ghost' : undefined
           }
         >
           <Joystick aria-hidden="true" />
-          Jogar no itch.io
+          {t('Play on itch.io', 'Jogar no itch.io')}
           <ArrowUpRight aria-hidden="true" />
         </a>
       ) : null}

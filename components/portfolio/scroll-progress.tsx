@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -9,6 +10,7 @@ const SPRITE_SIZE = 32;
 const LEVEL_UP_AT = 0.985;
 
 export function ScrollProgress() {
+  const t = useTranslation();
   const barRef = useRef<HTMLProgressElement>(null);
   const walkerRef = useRef<HTMLDivElement>(null);
   const [levelUp, setLevelUp] = useState(false);
@@ -82,7 +84,7 @@ export function ScrollProgress() {
       <progress
         ref={barRef}
         className="xp-progress"
-        aria-label="Progresso de leitura"
+        aria-label={t('Reading progress', 'Progresso de leitura')}
         max={100}
         defaultValue={0}
       />
@@ -98,7 +100,9 @@ export function ScrollProgress() {
       {levelUp ? (
         <div className="level-up" aria-hidden="true">
           <p className="level-up-title">Level up!</p>
-          <p className="level-up-text">+100 XP · portfólio explorado</p>
+          <p className="level-up-text">
+            {t('+100 XP · portfolio explored', '+100 XP · portfólio explorado')}
+          </p>
         </div>
       ) : null}
     </>

@@ -1,10 +1,11 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { ProjectCard } from '@/components/portfolio/project-card';
-import { projects } from '@/data/projects';
+import { projects, getProjects, statusLabel } from '@/data/projects';
 import { ScrollReveal } from '@/components/portfolio/scroll-reveal';
 import { withViewTransition } from '@/lib/view-transition';
 
@@ -17,6 +18,7 @@ const statuses = [
 ];
 
 export function ProjectList() {
+  const t = useTranslation();
   const [status, setStatus] = useState('Todos');
   const [technology, setTechnology] = useState('Todas');
   const technologies = useMemo(
@@ -46,7 +48,7 @@ export function ProjectList() {
     withViewTransition(() => flushSync(update));
   }
 
-  const filteredProjects = projects.filter(
+  const filteredProjects = getProjects(t).filter(
     (project) =>
       (status === 'Todos' || project.status === status) &&
       (technology === 'Todas' || project.technologies.includes(technology)),
@@ -56,7 +58,9 @@ export function ProjectList() {
     <>
       <div className="quest-filters pixel-dialog mb-8">
         <fieldset className="min-w-0">
-          <legend className="quest-filters-label">Filtrar por status</legend>
+          <legend className="quest-filters-label">
+            {t('Filter by status', 'Filtrar por status')}
+          </legend>
           <div className="quest-filter-group">
             {statuses.map((item) => (
               <button
@@ -66,13 +70,15 @@ export function ProjectList() {
                 onClick={() => updateFilter(() => setStatus(item))}
                 className="quest-filter rpg-cursor"
               >
-                {item}
+                {statusLabel(item, t)}
               </button>
             ))}
           </div>
         </fieldset>
         <label className="quest-select-label">
-          <span className="quest-filters-label">Filtrar por tecnologia</span>
+          <span className="quest-filters-label">
+            {t('Filter by technology', 'Filtrar por tecnologia')}
+          </span>
           <span className="quest-select-wrap">
             <select
               value={technology}
@@ -82,7 +88,7 @@ export function ProjectList() {
               }}
               className="quest-select"
             >
-              <option>Todas</option>
+              <option value="Todas">{t('All', 'Todas')}</option>
               {technologies.map((item) => (
                 <option key={item}>{item}</option>
               ))}
@@ -91,7 +97,7 @@ export function ProjectList() {
         </label>
       </div>
       <p className="sr-only" aria-live="polite">
-        {filteredProjects.length} projetos encontrados
+        {filteredProjects.length} {t('projects found', 'projetos encontrados')}
       </p>
       <ScrollReveal className="grid gap-6" stagger>
         {filteredProjects.map((project) => (
@@ -102,7 +108,10 @@ export function ProjectList() {
             data-reveal-item
             className="pixel-dialog p-6 text-sm text-muted-foreground"
           >
-            Nenhum projeto corresponde a esses filtros.
+            {t(
+              'No projects match these filters.',
+              'Nenhum projeto corresponde a esses filtros.',
+            )}
           </p>
         ) : null}
       </ScrollReveal>

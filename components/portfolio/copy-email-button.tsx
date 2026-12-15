@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -8,14 +9,18 @@ import { popText } from '@/lib/retro-fx';
 type CopyEmailButtonProps = { email: string };
 type CopyStatus = 'idle' | 'copied' | 'selected' | 'failed';
 
-const messages: Record<CopyStatus, string> = {
-  idle: '',
-  copied: '> e-mail copiado!',
-  selected: '> endereço selecionado. Copie manualmente.',
-  failed: '> cópia indisponível.',
-};
-
 export function CopyEmailButton({ email }: CopyEmailButtonProps) {
+  const t = useTranslation();
+  const messages: Record<CopyStatus, string> = {
+    idle: '',
+    copied: t('> email copied!', '> e-mail copiado!'),
+    selected: t(
+      '> address selected. Copy it manually.',
+      '> endereço selecionado. Copie manualmente.',
+    ),
+    failed: t('> copying unavailable.', '> cópia indisponível.'),
+  };
+
   const [status, setStatus] = useState<CopyStatus>('idle');
   const [user, domain] = email.split('@');
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -35,7 +40,11 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       }
       await navigator.clipboard.writeText(email);
       setStatus('copied');
-      popText(box.left + box.width / 2, box.top, 'Item obtido: e-mail!');
+      popText(
+        box.left + box.width / 2,
+        box.top,
+        t('Item acquired: email!', 'Item obtido: e-mail!'),
+      );
     } catch {
       const selection = window.getSelection();
       const emailNode = document.getElementById('contact-email');
@@ -60,7 +69,10 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
         className="pixel-btn rpg-cursor copy-email-btn"
         data-variant="ghost"
         onClick={handleCopy}
-        aria-label={`Copiar o e-mail ${email} para a área de transferência`}
+        aria-label={t(
+          `Copy ${email} to the clipboard`,
+          `Copiar o e-mail ${email} para a área de transferência`,
+        )}
       >
         {status === 'copied' ? (
           <Check aria-hidden="true" />

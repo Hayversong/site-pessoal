@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
@@ -7,16 +8,13 @@ import { useEffect, useRef, useState } from 'react';
 import { ScrollReveal } from '@/components/portfolio/scroll-reveal';
 import { CopyEmailButton } from '@/components/portfolio/copy-email-button';
 
-const title = 'Estou construindo minha trajetória um projeto de cada vez.';
-const message =
-  'Quer conversar sobre programação, trocar feedback ou acompanhar minha evolução? Me encontre no LinkedIn ou explore meus repositórios.';
-const totalChars = title.length + message.length;
 const msPerChar = 22;
 
 // "static": texto inteiro (sem JS ou com movimento reduzido); "waiting": aguardando a seção aparecer.
 type TypingState = 'static' | 'waiting' | 'typing' | 'done';
 
-function useDialogTyping() {
+function useDialogTyping(title: string, message: string) {
+  const totalChars = title.length + message.length;
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<TypingState>('static');
   const [count, setCount] = useState(0);
@@ -33,6 +31,7 @@ function useDialogTyping() {
 
     let frame = 0;
     setState('waiting');
+    setCount(0);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -63,7 +62,7 @@ function useDialogTyping() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [totalChars]);
 
   const animating = state === 'waiting' || state === 'typing';
 
@@ -78,7 +77,19 @@ function useDialogTyping() {
 }
 
 export function ContactSection() {
-  const { ref, state, animating, typedTitle, typedMessage } = useDialogTyping();
+  const t = useTranslation();
+  const title = t(
+    'I’m building my career one project at a time.',
+    'Estou construindo minha trajetória um projeto de cada vez.',
+  );
+  const message = t(
+    'Want to talk about programming, share feedback or follow my progress? Find me on LinkedIn or explore my repositories.',
+    'Quer conversar sobre programação, trocar feedback ou acompanhar minha evolução? Me encontre no LinkedIn ou explore meus repositórios.',
+  );
+  const { ref, state, animating, typedTitle, typedMessage } = useDialogTyping(
+    title,
+    message,
+  );
 
   return (
     <section
@@ -88,14 +99,17 @@ export function ContactSection() {
     >
       <ScrollReveal>
         <p className="rpg-kicker mb-4">
-          <span aria-hidden="true">▶</span> Contato
+          <span aria-hidden="true">▶</span> {t('Contact', 'Contato')}
         </p>
         <div ref={ref} className="pixel-dialog npc-dialog" data-state={state}>
           <div className="npc-speaker">
             <span className="npc-portrait">
               <Image
                 src="/charmander-avatar.jpg"
-                alt="Avatar do Charmander usando fones de ouvido"
+                alt={t(
+                  'Charmander avatar wearing headphones',
+                  'Avatar do Charmander usando fones de ouvido',
+                )}
                 width={400}
                 height={400}
                 sizes="80px"
@@ -122,7 +136,10 @@ export function ContactSection() {
               ) : null}
             </p>
 
-            <ul className="npc-choices" aria-label="Formas de contato">
+            <ul
+              className="npc-choices"
+              aria-label={t('Contact options', 'Formas de contato')}
+            >
               <li>
                 <a
                   href="https://www.linkedin.com/in/hayverson-monteiro/"
@@ -130,7 +147,7 @@ export function ContactSection() {
                   rel="noreferrer"
                   className="pixel-btn rpg-cursor"
                 >
-                  Vamos conversar
+                  {t('Let’s talk', 'Vamos conversar')}
                   <ArrowRight aria-hidden="true" />
                 </a>
               </li>

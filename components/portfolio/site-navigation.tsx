@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation, LanguageToggle } from '@/components/language';
 
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -6,13 +7,14 @@ import { ThemeToggle } from '@/components/portfolio/theme-toggle';
 import { ScrollProgress } from '@/components/portfolio/scroll-progress';
 
 const sections = [
-  { id: 'inicio', label: 'Início', optional: true },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'competencias', label: 'Aprendizado' },
-  { id: 'contato', label: 'Contato' },
+  { id: 'inicio', label: 'Início', en: 'Home', optional: true },
+  { id: 'projetos', label: 'Projetos', en: 'Projects' },
+  { id: 'competencias', label: 'Aprendizado', en: 'Learning' },
+  { id: 'contato', label: 'Contato', en: 'Contact' },
 ];
 
 export function SiteNavigation() {
+  const t = useTranslation();
   const [activeSection, setActiveSection] = useState('inicio');
   const [showBackToTop, setShowBackToTop] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -48,7 +50,7 @@ export function SiteNavigation() {
       observer.disconnect();
       window.removeEventListener('resize', moveIndicator);
     };
-  }, [activeSection]);
+  }, [activeSection, t]);
 
   useEffect(() => {
     const elements = sections
@@ -89,7 +91,7 @@ export function SiteNavigation() {
       <header className="pause-header">
         <nav
           ref={navRef}
-          aria-label="Navegação principal"
+          aria-label={t('Main navigation', 'Navegação principal')}
           className="pause-menu"
         >
           <span
@@ -97,7 +99,7 @@ export function SiteNavigation() {
             className="pause-indicator"
             aria-hidden="true"
           />
-          {sections.map(({ id, label, optional }) => (
+          {sections.map(({ id, label, en, optional }) => (
             <a
               key={id}
               className={
@@ -108,10 +110,11 @@ export function SiteNavigation() {
               href={`#${id}`}
               aria-current={activeSection === id ? 'location' : undefined}
             >
-              {label}
+              {t(en, label)}
             </a>
           ))}
           <span aria-hidden="true" className="pause-divider" />
+          <LanguageToggle />
           <ThemeToggle />
         </nav>
       </header>
@@ -119,7 +122,7 @@ export function SiteNavigation() {
         href="#inicio"
         className={`pixel-btn pause-back-top ${showBackToTop ? 'pause-back-top-visible' : ''}`}
         data-variant="ghost"
-        aria-label="Voltar ao topo"
+        aria-label={t('Back to top', 'Voltar ao topo')}
         tabIndex={showBackToTop ? 0 : -1}
       >
         <ArrowUp aria-hidden="true" />
