@@ -135,7 +135,7 @@ export function ContactSection() {
                 </a>
               </li>
               <li>
-                <CopyEmailButton email="hayverson.monteiro@gmail.com" />
+                <CopyEmailButton email="hayversoon@gmail.com" />
               </li>
             </ul>
           </div>
