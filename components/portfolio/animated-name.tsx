@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -14,6 +15,7 @@ function getRandomCharacter(character: string) {
 type AnimatedNameProps = { className?: string };
 
 export function AnimatedName({ className }: AnimatedNameProps) {
+  const t = useTranslation();
   const [displayName, setDisplayName] = useState(targetName);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -64,8 +66,14 @@ export function AnimatedName({ className }: AnimatedNameProps) {
         type="button"
         onClick={animateName}
         className="hero-name-trigger"
-        aria-label="Embaralhar as letras do nome"
-        title="Clique para embaralhar as letras"
+        aria-label={t(
+          'Shuffle the letters of my name',
+          'Embaralhar as letras do nome',
+        )}
+        title={t(
+          'Click to shuffle the letters',
+          'Clique para embaralhar as letras',
+        )}
       />
     </div>
   );

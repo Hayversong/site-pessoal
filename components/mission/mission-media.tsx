@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/components/language';
 
 import { useState } from 'react';
 
@@ -6,6 +7,7 @@ import type { CaseStudyMedia } from '@/data/case-studies';
 
 // Imagem do diário. Quando há GIF, mostra o último quadro e só anima quando a pessoa pede.
 export function MissionMedia({ media }: { media: CaseStudyMedia }) {
+  const t = useTranslation();
   const [playing, setPlaying] = useState(false);
   const src = playing && media.animation ? media.animation : media.src;
 
@@ -28,7 +30,9 @@ export function MissionMedia({ media }: { media: CaseStudyMedia }) {
             aria-pressed={playing}
             onClick={() => setPlaying((value) => !value)}
           >
-            {playing ? '■ Parar' : '▶ Ver animação'}
+            {playing
+              ? t('■ Stop', '■ Parar')
+              : t('▶ Play animation', '▶ Ver animação')}
           </button>
         ) : null}
       </div>

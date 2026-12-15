@@ -1,3 +1,4 @@
+import type { Translate } from '@/lib/language';
 import { projects } from '@/data/projects';
 
 export type StudyTopic = {
@@ -10,29 +11,38 @@ export type SkillGroup = {
   skills: string[];
 };
 
-export const studyTopics: StudyTopic[] = [
-  {
-    name: 'React e Next.js',
-    description:
-      'Aprofundando componentização, gerenciamento de estado, renderização no servidor e interfaces acessíveis.',
-  },
-  {
-    name: 'Testes de interface',
-    description:
-      'Testando componentes, contratos de API simulada e fluxos de usuário para entregar com segurança.',
-  },
-  {
-    name: 'SQL',
-    description:
-      'Praticando modelagem de dados, consultas e integração com aplicações back-end.',
-  },
-  {
-    name: 'Python',
-    description:
-      'Desenvolvendo APIs e consolidando fundamentos da linguagem com projetos práticos.',
-  },
-];
-
+export function getStudyTopics(t: Translate): StudyTopic[] {
+  return [
+    {
+      name: t('React and Next.js', 'React e Next.js'),
+      description: t(
+        'Exploring component design, state management, server rendering and accessible interfaces.',
+        'Aprofundando componentização, gerenciamento de estado, renderização no servidor e interfaces acessíveis.',
+      ),
+    },
+    {
+      name: t('UI testing', 'Testes de interface'),
+      description: t(
+        'Testing components, mock API contracts and user flows to ship with confidence.',
+        'Testando componentes, contratos de API simulada e fluxos de usuário para entregar com segurança.',
+      ),
+    },
+    {
+      name: 'SQL',
+      description: t(
+        'Practicing data modeling, queries and integration with backend applications.',
+        'Praticando modelagem de dados, consultas e integração com aplicações back-end.',
+      ),
+    },
+    {
+      name: 'Python',
+      description: t(
+        'Building APIs and strengthening my grasp of Python through hands-on projects.',
+        'Desenvolvendo APIs e consolidando fundamentos da linguagem com projetos práticos.',
+      ),
+    },
+  ];
+}
 export const skillGroups: SkillGroup[] = [
   {
     name: 'Front-end',

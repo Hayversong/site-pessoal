@@ -1,10 +1,12 @@
+'use client';
+import { useTranslation } from '@/components/language';
 import type { CSSProperties } from 'react';
 import { Braces, Container, Database, Server } from 'lucide-react';
 
 import {
   countProjectsUsing,
   skillGroups,
-  studyTopics,
+  getStudyTopics,
   totalProjects,
 } from '@/data/skills';
 import { ScrollReveal } from '@/components/portfolio/scroll-reveal';
@@ -21,6 +23,7 @@ function usageLabel(count: number) {
 }
 
 export function SkillsSection() {
+  const t = useTranslation();
   return (
     <section
       id="competencias"
@@ -29,17 +32,19 @@ export function SkillsSection() {
     >
       <ScrollReveal className="mb-10 max-w-2xl">
         <p className="rpg-kicker">
-          <span aria-hidden="true">▶</span> Inventário
+          <span aria-hidden="true">▶</span> {t('Inventory', 'Inventário')}
         </p>
         <h2
           id="competencias-titulo"
           className="rpg-title mt-3 text-4xl sm:text-5xl"
         >
-          Competências e estudos
+          {t('Skills and learning', 'Competências e estudos')}
         </h2>
         <p className="mt-4 text-base leading-7 text-muted-foreground">
-          Tecnologias que já uso nos meus projetos e assuntos que estou
-          aprofundando agora.
+          {t(
+            'Technologies I use in my projects and topics I’m exploring now.',
+            'Tecnologias que já uso nos meus projetos e assuntos que estou aprofundando agora.',
+          )}
         </p>
       </ScrollReveal>
 
@@ -47,12 +52,16 @@ export function SkillsSection() {
         <div className="pixel-panel skills-window">
           <header className="skills-window-header">
             <p className="font-hud text-[0.7rem] uppercase tracking-[0.08em] text-primary">
-              Itens equipados
+              {t('Equipped items', 'Itens equipados')}
             </p>
-            <h3 className="rpg-title mt-2 text-2xl">Competências</h3>
+            <h3 className="rpg-title mt-2 text-2xl">
+              {t('Skills', 'Competências')}
+            </h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              A barra mostra em quantos dos {totalProjects} projetos da vitrine
-              cada tecnologia aparece.
+              {t(
+                `Each bar shows how many of the ${totalProjects} featured projects use that technology.`,
+                `A barra mostra em quantos dos ${totalProjects} projetos da vitrine cada tecnologia aparece.`,
+              )}
             </p>
           </header>
 
@@ -63,13 +72,23 @@ export function SkillsSection() {
 
               return (
                 <section
-                  key={group.name}
+                  key={
+                    group.name === 'Dados'
+                      ? t('Data', 'Dados')
+                      : group.name === 'Ferramentas'
+                        ? t('Tools', 'Ferramentas')
+                        : group.name
+                  }
                   className="skills-group"
                   aria-labelledby={headingId}
                 >
                   <h4 id={headingId} className="skills-tab">
                     {Icon ? <Icon aria-hidden="true" /> : null}
-                    {group.name}
+                    {group.name === 'Dados'
+                      ? t('Data', 'Dados')
+                      : group.name === 'Ferramentas'
+                        ? t('Tools', 'Ferramentas')
+                        : group.name}
                   </h4>
                   <ScrollReveal as="ul" className="skills-slots" stagger>
                     {group.skills.map((skill) => {
@@ -78,11 +97,20 @@ export function SkillsSection() {
                       return (
                         <li key={skill} data-reveal-item>
                           <div className="skill-slot rpg-cursor">
-                            <span className="skill-slot-name">{skill}</span>
+                            <span className="skill-slot-name">
+                              {skill === 'APIs REST'
+                                ? t('REST APIs', skill)
+                                : skill}
+                            </span>
                             {count > 0 ? (
                               <>
                                 <span className="skill-slot-meta">
-                                  {usageLabel(count)}
+                                  {t(
+                                    count === 1
+                                      ? 'Used in 1 project'
+                                      : `Used in ${count} projects`,
+                                    usageLabel(count),
+                                  )}
                                 </span>
                                 <span
                                   className="stat-bar skill-slot-bar"
@@ -96,7 +124,10 @@ export function SkillsSection() {
                               </>
                             ) : (
                               <span className="skill-slot-meta" data-empty="">
-                                sem projeto na vitrine
+                                {t(
+                                  'No featured projects yet',
+                                  'sem projeto na vitrine',
+                                )}
                               </span>
                             )}
                           </div>
@@ -113,16 +144,21 @@ export function SkillsSection() {
         <div className="pixel-panel skills-window">
           <header className="skills-window-header">
             <p className="font-hud text-[0.7rem] uppercase tracking-[0.08em] text-primary">
-              Grimório de estudos
+              {t('Study spellbook', 'Grimório de estudos')}
             </p>
-            <h3 className="rpg-title mt-2 text-2xl">Missões em andamento</h3>
+            <h3 className="rpg-title mt-2 text-2xl">
+              {t('Active missions', 'Missões em andamento')}
+            </h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              O que estou estudando agora.
+              {t(
+                'What I’m studying right now.',
+                'O que estou estudando agora.',
+              )}
             </p>
           </header>
 
           <ScrollReveal as="ul" className="study-list" stagger>
-            {studyTopics.map((topic) => (
+            {getStudyTopics(t).map((topic) => (
               <li key={topic.name} data-reveal-item>
                 <div className="study-item">
                   <span className="study-marker" aria-hidden="true">
@@ -131,7 +167,9 @@ export function SkillsSection() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <h4 className="rpg-title text-lg">{topic.name}</h4>
-                      <span className="study-status">Em andamento</span>
+                      <span className="study-status">
+                        {t('In progress', 'Em andamento')}
+                      </span>
                     </div>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
                       {topic.description}

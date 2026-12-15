@@ -1,3 +1,5 @@
+'use client';
+import { useTranslation } from '@/components/language';
 import Image from 'next/image';
 import {
   ArrowDown,
@@ -68,15 +70,22 @@ function SocialIcon({ name }: { name: string }) {
 }
 
 function SocialLinks() {
+  const t = useTranslation();
   return (
-    <nav aria-label="Links para redes sociais" className="hero-social">
+    <nav
+      aria-label={t('Social links', 'Links para redes sociais')}
+      className="hero-social"
+    >
       {socialLinks.map(({ name, href, icon }) => (
         <a
           key={name}
           href={href}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Visitar meu perfil no ${name} em uma nova aba`}
+          aria-label={t(
+            `Visit my ${name} profile in a new tab`,
+            `Visitar meu perfil no ${name} em uma nova aba`,
+          )}
           className="pixel-btn"
           data-variant="ghost"
         >
@@ -93,6 +102,7 @@ function rise(index: number) {
 }
 
 export function HeroSection() {
+  const t = useTranslation();
   return (
     <section
       id="inicio"
@@ -100,10 +110,12 @@ export function HeroSection() {
     >
       <div className="hero-sheet pixel-panel">
         <div className="hero-sheet-bar hero-enter" style={rise(0)}>
-          <p className="rpg-kicker">Ficha do personagem</p>
+          <p className="rpg-kicker">
+            {t('Character sheet', 'Ficha do personagem')}
+          </p>
           <p className="hero-status">
             <span aria-hidden="true" className="hero-status-dot" />
-            Ativo
+            {t('Active', 'Ativo')}
           </p>
         </div>
 
@@ -112,7 +124,7 @@ export function HeroSection() {
             <div className="hero-portrait-frame">
               <Image
                 src="/hayth-profile.webp"
-                alt="Retrato de Hayverson"
+                alt={t('Portrait of Hayverson', 'Retrato de Hayverson')}
                 width={480}
                 height={640}
                 priority
@@ -123,18 +135,21 @@ export function HeroSection() {
               <span className="hero-companion-avatar">
                 <Image
                   src="/charmander-avatar.jpg"
-                  alt="Avatar do Charmander usando fones de ouvido"
+                  alt={t(
+                    'Charmander avatar wearing headphones',
+                    'Avatar do Charmander usando fones de ouvido',
+                  )}
                   width={400}
                   height={400}
                 />
               </span>
-              <span>Companheiro</span>
+              <span>{t('Companion', 'Companheiro')}</span>
             </figcaption>
           </figure>
 
           <div className="hero-info">
             <p className="hero-label hero-enter" style={rise(2)}>
-              Nome
+              {t('Name', 'Nome')}
             </p>
             <div className="hero-enter" style={rise(3)}>
               <AnimatedName className="mt-1 text-4xl min-[400px]:text-5xl sm:text-6xl" />
@@ -142,15 +157,20 @@ export function HeroSection() {
 
             <dl className="hero-meta hero-enter" style={rise(4)}>
               <div>
-                <dt>Classe</dt>
-                <dd>Fullstack · foco em frontend</dd>
+                <dt>{t('Class', 'Classe')}</dt>
+                <dd>
+                  {t(
+                    'Full-stack · frontend focus',
+                    'Fullstack · foco em frontend',
+                  )}
+                </dd>
               </div>
               <div>
-                <dt>Missões</dt>
+                <dt>{t('Missions', 'Missões')}</dt>
                 <dd>{projects.length}</dd>
               </div>
               <div>
-                <dt>Concluídas</dt>
+                <dt>{t('Completed', 'Concluídas')}</dt>
                 <dd>{completedCount}</dd>
               </div>
             </dl>
@@ -160,17 +180,19 @@ export function HeroSection() {
               style={rise(5)}
             >
               <p>
-                Desenvolvedor fullstack com foco em frontend. Construo
-                interfaces em React e TypeScript que tratam carregamento, erro e
-                acessibilidade, e uso Go e Python para levar a ideia de ponta a
-                ponta.
+                {t(
+                  'I’m a full-stack developer focused on frontend development. I build accessible interfaces with React and TypeScript, design for loading and error states, and use Go and Python on the backend.',
+                  'Desenvolvedor fullstack com foco em frontend. Construo interfaces em React e TypeScript que tratam carregamento, erro e acessibilidade, e uso Go e Python para levar a ideia de ponta a ponta.',
+                )}
               </p>
             </div>
           </div>
         </div>
 
         <div className="hero-focus hero-enter" style={rise(6)}>
-          <p className="hero-label">Foco · missões por área</p>
+          <p className="hero-label">
+            {t('Focus · missions by area', 'Foco · missões por área')}
+          </p>
           <ul>
             {focusAreas.map(({ label, color, count }, index) => (
               <li key={label} className="hero-focus-row">
@@ -187,7 +209,11 @@ export function HeroSection() {
                   }
                 />
                 <span className="hero-focus-value">
-                  {plural(count, 'missão', 'missões')}
+                  {plural(
+                    count,
+                    t('mission', 'missão'),
+                    t('missions', 'missões'),
+                  )}
                 </span>
               </li>
             ))}
@@ -196,7 +222,7 @@ export function HeroSection() {
 
         <div className="hero-actions hero-enter" style={rise(7)}>
           <a href="#projetos" className="pixel-btn rpg-cursor hero-start">
-            Conhecer projetos
+            {t('Explore projects', 'Conhecer projetos')}
             <ArrowDown aria-hidden="true" />
           </a>
           <SocialLinks />
@@ -204,7 +230,9 @@ export function HeroSection() {
 
         <div className="hero-sheet-footer hero-enter" style={rise(8)}>
           <span>ID · HAYLIGHT-001</span>
-          <span>Acesso · aprendizagem contínua</span>
+          <span>
+            {t('Access · lifelong learning', 'Acesso · aprendizagem contínua')}
+          </span>
         </div>
       </div>
     </section>

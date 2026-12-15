@@ -1,3 +1,4 @@
+import { LanguageProvider } from '@/components/language';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Pixelify_Sans, Silkscreen } from 'next/font/google';
 import './globals.css';
@@ -32,9 +33,9 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Hayverson Monteiro | Fullstack com foco em Frontend',
+  title: 'Hayverson Monteiro | Full-stack Developer · Frontend Focus',
   description:
-    'Portfólio de Hayverson Monteiro, desenvolvedor fullstack com foco em frontend: projetos em React, TypeScript e Next.js, com backend em Go e Python.',
+    'Hayverson Monteiro, full-stack developer focused on frontend development. React, TypeScript and Next.js projects with Go and Python backends.',
   icons: {
     icon: '/favicon.svg',
   },
@@ -42,18 +43,18 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Hayverson Monteiro | Fullstack com foco em Frontend',
+    title: 'Hayverson Monteiro | Full-stack Developer · Frontend Focus',
     description:
-      'Projetos em React, TypeScript e Next.js, com demos, código e decisões técnicas documentadas.',
+      'React, TypeScript and Next.js projects with demos, source code and technical decisions.',
     images: [{ url: '/og.png', width: 1200, height: 630 }],
-    locale: 'pt_BR',
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hayverson Monteiro | Fullstack com foco em Frontend',
+    title: 'Hayverson Monteiro | Full-stack Developer · Frontend Focus',
     description:
-      'Projetos em React, TypeScript e Next.js, com demos, código e decisões técnicas documentadas.',
+      'React, TypeScript and Next.js projects with demos, source code and technical decisions.',
     images: ['/og.png'],
   },
 };
@@ -66,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       suppressHydrationWarning
-      lang="pt-BR"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${pixelifySans.variable} ${silkscreen.variable}`}
     >
       <head>
@@ -76,7 +77,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }
