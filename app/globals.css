@@ -9,6 +9,7 @@
 @import './styles/contact.css';
 @import './styles/retro-fx.css';
 @import './styles/mission.css';
+@import './styles/notebook.css';
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant light (&:is(.light *));

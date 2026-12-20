@@ -94,3 +94,12 @@ Cada seção tem o próprio CSS em `app/styles/<seção>.css`.
 | 2026-11-14 | Tema RPG retrô 16-bit sem neon, mantendo a paleta Brasa | Dar identidade própria ao portfólio, ligada ao lado de desenvolvimento de jogos   |
 | 2026-11-18 | Relógio retrô de 8 fps no lugar de animações infinitas  | CPU com a página parada no Firefox caiu de ~25% para ~3,5%                        |
 | 2026-11-27 | Diário por projeto em `/missoes/[id]`                   | Mostrar decisões e problemas reais de cada projeto, não só a lista de tecnologias |
+
+## Variante experimental: Caderno de laboratório
+
+Na branch `feat/caderno-de-laboratorio`, a home tem uma direção editorial:
+papel claro, verde musgo, títulos serifados, figuras técnicas em vetor e índice
+numerado de projetos. O desenho de masmorra é um esquema, não uma captura do app.
+A entrada QALO-K divulga apenas o tema da pesquisa, sem dados ou resultados.
+O tema escuro e a tradução EN/PT usam as preferências existentes. As páginas
+em `/missoes/[id]` mantêm o design RPG e o conteúdo original nesta etapa.
