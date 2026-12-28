@@ -41,9 +41,6 @@ export function MissionContent({
 
   return (
     <main className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="fixed inset-0 -z-20 bg-dither" />
-      <div aria-hidden="true" className="glow glow-one" />
-
       <a className="mission-skip" href="#mission-content">
         {t('Skip to content', 'Pular para o conteúdo')}
       </a>

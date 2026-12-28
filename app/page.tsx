@@ -21,7 +21,7 @@ function MissionCard({ project }: { project: Project }) {
   const screenshot = project.id === 'dungenlab' || project.id === 'portfolio';
   return (
     <li
-      className={`adventure-mission pixel-panel ${screenshot ? 'adventure-featured' : ''}`}
+      className={`adventure-mission ${screenshot ? 'adventure-featured' : ''}`}
     >
       <header className="adventure-window-bar">
         <span className="rpg-kicker">
@@ -121,6 +121,10 @@ export default function Home() {
           <a className="adventure-brand rpg-title" href="#inicio">
             <span aria-hidden="true">◆</span> Hayverson
           </a>
+          <div className="adventure-controls">
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
           <nav
             className="adventure-nav"
             aria-label={t('Main navigation', 'Navegação principal')}
@@ -130,10 +134,6 @@ export default function Home() {
             <a href="#competencias">{t('Skills', 'Competências')}</a>
             <a href="#contato">{t('Contact', 'Contato')}</a>
           </nav>
-          <div className="adventure-controls">
-            <LanguageToggle />
-            <ThemeToggle />
-          </div>
         </header>
         <main id="conteudo" tabIndex={-1}>
           <section
@@ -174,7 +174,7 @@ export default function Home() {
                     'Desenvolvedor fullstack · Foco em frontend',
                   )}
                 </p>
-                <p className="adventure-dialog pixel-dialog">
+                <p className="adventure-dialog">
                   {t(
                     'I build accessible interfaces, web applications and games. I document technical decisions, experiments and what I learn along the way.',
                     'Crio interfaces acessíveis, aplicações web e jogos. Registro as decisões técnicas, os experimentos e o que aprendo no caminho.',
@@ -239,7 +239,7 @@ export default function Home() {
                 )}
               </p>
             </header>
-            <ul className="adventure-missions">
+            <ul className="adventure-missions pixel-panel">
               {projects.map((project) => (
                 <MissionCard key={project.id} project={project} />
               ))}
@@ -263,7 +263,7 @@ export default function Home() {
             </header>
             <div className="adventure-experiments">
               <DungeonSequence />
-              <article className="pixel-panel adventure-research">
+              <article className="adventure-research">
                 <header className="adventure-window-bar">
                   <span className="rpg-kicker">
                     {t('Research quest', 'Missão de pesquisa')}

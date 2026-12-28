@@ -12,7 +12,7 @@ Referência visual do portfólio. Antes de mudar cores, fontes, espaçamento ou 
 
 - **Tema:** RPG retrô de 16 bits. A interface lembra os menus de um JRPG: janelas com borda dupla, cursor ▶, ficha de personagem, registro de missões e inventário.
 - **Sem neon:** nada de brilho, glow ou gradiente saturado. A profundidade vem de sombras sólidas deslocadas e bordas, como em pixel art.
-- **Decoração:** intencional. Textura leve de dithering no fundo, bordas pixeladas, ícones simples.
+- **Decoração:** intencional. Fundo sólido sem padrões decorativos, bordas pixeladas e ícones simples. Grades são reservadas para mapas e visualizações funcionais.
 - **Regra de ouro:** o conteúdo real (projetos, código, aprendizados) vem primeiro. O vocabulário de RPG enfeita, não substitui a informação.
 
 ## Tipografia
@@ -51,7 +51,7 @@ Paleta Brasa, definida como tokens em `app/globals.css`. Use sempre os tokens, n
 - `.rpg-cursor`: mostra ▶ à esquerda no hover, no foco, em `aria-current="location"` e em `aria-pressed="true"`.
 - `.stat-bar`: barra segmentada. Controle com `--value` (0 a 1) e `--bar-color`. Dentro de um `ScrollReveal`, enche quando aparece.
 - `.rpg-kicker` e `.rpg-title`: rótulo e título de seção.
-- `.bg-dither`: textura de fundo.
+- `.bg-dither`: textura histórica; não usar nas páginas do portfólio.
 
 Efeitos de jogo ficam em `lib/retro-fx.ts` e `app/styles/retro-fx.css`:
 
@@ -98,8 +98,9 @@ Cada seção tem o próprio CSS em `app/styles/<seção>.css`.
 ## Home: ficha, missões e inventário
 
 A home retoma a paleta Brasa em grafite (padrão) e pergaminho quente (opção).
-A ficha apresenta nome, função, foto e contagens reais dos projetos; o registro
-de missões mostra os prints originais quando disponíveis, tecnologias e links
+A ficha apresenta nome, função, foto e contagens reais dos projetos. O registro
+de missões é uma folha contínua com divisórias, hierarquia e prints originais
+quando disponíveis, tecnologias e links
 diretos. A seção Pesquisa inclui a demonstração interativa em três quadros do
 mesmo BSP de DunGenLab, além do tema de pesquisa QALO-K sem divulgar resultados.
 Os controles são botões reais com foco, estado selecionado e alvos de toque de
