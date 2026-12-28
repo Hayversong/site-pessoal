@@ -325,3 +325,52 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.notebook-bsp-map {
+  padding: clamp(8px, 2.25vw, 19px);
+}
+.notebook-bsp-notes {
+  border-top: 1px solid var(--note-line);
+  padding: 0.65rem 0.8rem 0.8rem;
+}
+.notebook-bsp-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.notebook-bsp-steps {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.notebook-bsp-steps button {
+  min-height: 44px;
+  border: 1px solid var(--note-line);
+  color: inherit;
+  padding: 0.25rem 0.15rem;
+  font: 600 clamp(0.7rem, 2.6vw, 0.82rem)/1.1 var(--note-mono);
+}
+.notebook-bsp-steps button[aria-pressed='true'] {
+  background: var(--note-accent);
+  color: var(--note-on-accent);
+  border-color: var(--note-accent);
+}
+.notebook-bsp-steps button:focus-visible {
+  outline: 2px solid var(--note-accent);
+  outline-offset: 2px;
+}
+.notebook-bsp-caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+@media (max-width: 360px) {
+  .notebook-bsp-steps button span {
+    display: none;
+  }
+}

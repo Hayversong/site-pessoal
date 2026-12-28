@@ -1,6 +1,7 @@
 'use client';
 
 import { LanguageToggle, useTranslation } from '@/components/language';
+import { DungeonSequence } from '@/components/portfolio/dungeon-sequence';
 import { CopyEmailButton } from '@/components/portfolio/copy-email-button';
 import { ThemeToggle } from '@/components/portfolio/theme-toggle';
 import { getProjects, statusLabel } from '@/data/projects';
@@ -107,15 +108,7 @@ export default function Home() {
                 {t('Explore projects', 'Explorar projetos')}
               </a>
             </div>
-            <figure className="notebook-figure">
-              <div className="notebook-grid">
-                <DungeonFigure />
-              </div>
-              <figcaption>
-                <span>Fig. 01 / DunGenLab</span>
-                <span>{t('Dungeon schematic', 'Esquema de masmorra')}</span>
-              </figcaption>
-            </figure>
+            <DungeonSequence />
           </section>
 
           <section

@@ -99,7 +99,7 @@ Cada seção tem o próprio CSS em `app/styles/<seção>.css`.
 
 Na branch `feat/caderno-de-laboratorio`, a home tem uma direção editorial:
 papel claro, verde musgo, títulos serifados, figuras técnicas em vetor e índice
-numerado de projetos. O desenho de masmorra é um esquema, não uma captura do app.
+numerado de projetos. A figura principal mostra três quadros vetoriais do mesmo BSP do DunGenLab: divisão, salas e corredores. O índice mantém a ilustração esquemática. A figura é estática até a pessoa escolher outra etapa.
 A entrada QALO-K divulga apenas o tema da pesquisa, sem dados ou resultados.
 O tema escuro e a tradução EN/PT usam as preferências existentes. As páginas
 em `/missoes/[id]` mantêm o design RPG e o conteúdo original nesta etapa.
