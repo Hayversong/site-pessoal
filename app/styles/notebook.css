@@ -5,7 +5,7 @@
   --note-muted: #4b554a;
   --note-accent: #294e36;
   --note-on-accent: #fffaf0;
-  --note-line: #8a9888;
+  --note-line: #788674;
   --note-grid: #b7bdad60;
   --note-serif: Georgia, 'Times New Roman', serif;
   --note-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -290,12 +290,15 @@
     justify-content: space-between;
     gap: 0 10px;
   }
+  .notebook-name {
+    flex: 1 0 100%;
+  }
   .notebook-controls {
     margin-left: auto;
   }
   .notebook-nav {
-    order: 1;
-    flex-basis: 100%;
+    flex: 1 1 auto;
+    gap: clamp(5px, 2vw, 12px);
     justify-content: space-between;
   }
   .notebook-hero {

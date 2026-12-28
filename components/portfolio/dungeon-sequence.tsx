@@ -60,10 +60,7 @@ export function DungeonSequence() {
           )}
         </svg>
       </div>
-      <figcaption>
-        <span>Fig. 01 / DunGenLab</span>
-        <span>Seed: caderno-bsp · 56 × 32</span>
-      </figcaption>
+
       <div className="notebook-bsp-notes">
         <p className="notebook-bsp-title">
           {t('How a dungeon is born', 'Como nasce uma masmorra')}
@@ -92,6 +89,10 @@ export function DungeonSequence() {
           {stages[step].detail}
         </p>
       </div>
+      <figcaption>
+        <span>Fig. 01 / DunGenLab</span>
+        <span>Seed: caderno-bsp · 56 × 32</span>
+      </figcaption>
     </figure>
   );
 }

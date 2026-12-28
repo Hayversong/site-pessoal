@@ -5,7 +5,6 @@ import { DungeonSequence } from '@/components/portfolio/dungeon-sequence';
 import { CopyEmailButton } from '@/components/portfolio/copy-email-button';
 import { ThemeToggle } from '@/components/portfolio/theme-toggle';
 import { getProjects, statusLabel } from '@/data/projects';
-import Link from 'next/link';
 import { useEffect } from 'react';
 
 function DungeonFigure() {
@@ -130,9 +129,7 @@ export default function Home() {
                   </div>
                   <div className="notebook-entry-copy">
                     <h3>
-                      <Link href={`/missoes/${featured.id}`}>
-                        {featured.title}
-                      </Link>
+                      <a href={`/missoes/${featured.id}`}>{featured.title}</a>
                     </h3>
                     <p>
                       {t(
@@ -181,9 +178,7 @@ export default function Home() {
                 <li key={project.id}>
                   <div>
                     <h3>
-                      <Link href={`/missoes/${project.id}`}>
-                        {project.title}
-                      </Link>
+                      <a href={`/missoes/${project.id}`}>{project.title}</a>
                     </h3>
                     <p>{project.description}</p>
                   </div>

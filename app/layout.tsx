@@ -17,12 +17,14 @@ const pixelifySans = Pixelify_Sans({
   variable: '--font-pixelify',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  preload: false,
 });
 
 const silkscreen = Silkscreen({
   variable: '--font-silkscreen',
   subsets: ['latin'],
   weight: ['400', '700'],
+  preload: false,
 });
 
 const siteUrl =

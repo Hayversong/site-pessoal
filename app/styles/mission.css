@@ -325,3 +325,19 @@
     padding: 1rem;
   }
 }
+
+.mission-skip {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 1rem;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  border: var(--pixel) solid var(--panel-border);
+  transform: translateY(-150%);
+}
+.mission-skip:focus {
+  transform: translateY(0);
+}
