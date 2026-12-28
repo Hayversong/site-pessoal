@@ -1,0 +1,499 @@
+/* Home: compact 16-bit character sheet, mission board and inventory. */
+.adventure {
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image: radial-gradient(var(--grid-dot) 0.75px, transparent 0.85px);
+  background-size: 8px 8px;
+}
+.adventure-shell {
+  width: min(calc(100% - 40px), 70rem);
+  margin-inline: auto;
+}
+.adventure :is(a, button):focus-visible,
+.adventure main:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.adventure-skip {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: translateY(-120%);
+}
+.adventure-skip:focus {
+  transform: translateY(0);
+}
+.adventure-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 3px solid var(--panel-border);
+  margin-bottom: 30px;
+}
+.adventure-brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: auto;
+  font-size: 1.65rem;
+  white-space: nowrap;
+}
+.adventure-brand span,
+.adventure-nav a:hover {
+  color: var(--primary);
+}
+.adventure-nav,
+.adventure-controls,
+.adventure-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adventure-nav a,
+.adventure-footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--panel-border);
+}
+.adventure-controls .pixel-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+}
+.adventure-window-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--panel-border);
+  background: var(--panel-inner);
+}
+.adventure-id {
+  font:
+    0.72rem/1.5 var(--font-geist-mono),
+    monospace;
+  color: var(--muted-foreground);
+}
+.adventure-character {
+  display: grid;
+  grid-template-columns: minmax(112px, 170px) minmax(0, 1fr) minmax(
+      110px,
+      165px
+    );
+  gap: 24px;
+  padding: 24px;
+  align-items: start;
+}
+.adventure-portrait {
+  margin: 0;
+  border: 3px solid var(--panel-border);
+  background: var(--panel-inner);
+}
+.adventure-portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.adventure-portrait figcaption {
+  padding: 0.4rem;
+  font:
+    0.75rem/1.35 var(--font-silkscreen),
+    monospace;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.adventure-intro h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 0.98;
+}
+.adventure-role {
+  margin: 0.7rem 0;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+.adventure-dialog {
+  margin: 1rem 0;
+  line-height: 1.6;
+  padding: 12px;
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 2px var(--panel-inner);
+}
+.adventure-actions {
+  align-items: flex-start;
+  gap: 12px;
+}
+.adventure-actions .pixel-btn {
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding: 0.55rem 0.7rem;
+}
+.adventure-record {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border: 2px solid var(--panel-border);
+  background: var(--background);
+}
+.adventure-record div {
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 8px;
+}
+.adventure-record div:last-child {
+  border: 0;
+  padding: 0;
+}
+.adventure-record dt {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+.adventure-record dd {
+  margin: 4px 0 0;
+  color: var(--primary);
+  font:
+    600 1.4rem/1.15 var(--font-pixelify),
+    sans-serif;
+}
+.adventure-section {
+  margin-top: 48px;
+  scroll-margin-top: 16px;
+}
+.adventure-section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: end;
+  border-bottom: 2px solid var(--panel-border);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+.adventure-section-title h2 {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  margin: 0.22rem 0 0;
+}
+.adventure-section-title > p {
+  color: var(--muted-foreground);
+  max-width: 360px;
+  line-height: 1.5;
+  margin: 0;
+}
+.adventure-missions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.adventure-featured {
+  grid-column: 1/-1;
+}
+.adventure-mission-body {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.adventure-featured .adventure-mission-body {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+}
+.adventure-mission-copy h3,
+.adventure-research h3 {
+  font-size: clamp(1.7rem, 3.3vw, 2.6rem);
+  margin: 0 0 0.65rem;
+}
+.adventure-mission-copy p,
+.adventure-research-copy p {
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  margin: 0 0 0.8rem;
+}
+.adventure-mission-copy .quest-items {
+  margin: 0.7rem 0 1rem;
+}
+.adventure-screenshot {
+  margin: 0;
+  background: var(--background);
+  border: 2px solid var(--panel-border);
+}
+.adventure-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.adventure-screenshot figcaption {
+  font:
+    0.75rem/1.45 var(--font-geist-mono),
+    monospace;
+  color: var(--muted-foreground);
+  padding: 0.4rem 0.6rem;
+  border-top: 1px solid var(--panel-border);
+}
+.adventure-experiments {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.adventure-research-copy {
+  padding: 18px;
+}
+.adventure-research h3 {
+  margin: 0.8rem 0;
+}
+.adventure-bsp {
+  margin: 0;
+  min-width: 0;
+}
+.adventure-grid {
+  color: var(--primary);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.adventure-grid svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.adventure-bsp-map {
+  padding: clamp(12px, 2vw, 24px);
+}
+.adventure-bsp-notes {
+  padding: 14px 16px;
+  border-top: 2px solid var(--panel-border);
+}
+.adventure-bsp-title {
+  font:
+    600 1.5rem/1.1 var(--font-pixelify),
+    sans-serif;
+  margin: 0 0 0.4rem;
+}
+.adventure-bsp-instruction {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+.adventure-bsp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  min-width: 0;
+}
+.adventure-bsp-steps button {
+  min-height: 44px;
+  border: 2px solid var(--panel-border);
+  padding: 0.4rem 0.15rem;
+  background: var(--background);
+  color: var(--foreground);
+  font:
+    600 0.8rem/1.3 var(--font-geist-sans),
+    sans-serif;
+}
+.adventure-bsp-steps button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.adventure-bsp-caption {
+  min-height: 3em;
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.adventure-bsp figcaption {
+  border-top: 2px solid var(--panel-border);
+  padding: 0.65rem 16px;
+  color: var(--muted-foreground);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  font:
+    0.75rem/1.4 var(--font-geist-mono),
+    monospace;
+}
+.adventure-inventory {
+  list-style: none;
+  padding: 16px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.adventure-inventory > li {
+  border: 2px solid var(--panel-border);
+  padding: 12px;
+  background: var(--background);
+}
+.adventure-inventory h3 {
+  margin: 0 0 0.75rem;
+}
+.adventure-contact {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  padding: 18px;
+  gap: 16px;
+}
+.adventure-contact > img {
+  width: 72px;
+  height: 72px;
+  border: 3px solid var(--panel-border);
+}
+.adventure-contact .rpg-title {
+  font-size: 1.8rem;
+  margin: 0 0 0.45rem;
+}
+.adventure-contact p:not(.rpg-title) {
+  color: var(--muted-foreground);
+  margin: 0 0 0.85rem;
+  line-height: 1.5;
+}
+.adventure-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 40px;
+  padding: 10px 0;
+  border-top: 2px solid var(--panel-border);
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+@media (max-width: 900px) {
+  .adventure-character {
+    grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+  }
+  .adventure-record {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .adventure-record div {
+    border-bottom: 0;
+    border-right: 1px solid var(--panel-border);
+    padding: 0 8px 0 0;
+  }
+}
+@media (max-width: 720px) {
+  .adventure-shell {
+    width: calc(100% - 32px);
+  }
+  .adventure-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .adventure-brand {
+    flex-basis: 100%;
+  }
+  .adventure-nav {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .adventure-nav a {
+    padding: 0 0.12rem;
+    font-size: 0.88rem;
+  }
+  .adventure-controls {
+    margin-left: auto;
+  }
+  .adventure-character {
+    padding: 14px;
+    gap: 16px;
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .adventure-intro {
+    display: contents;
+  }
+  .adventure-intro > :is(h1, .adventure-role, .rpg-kicker) {
+    grid-column: 2;
+  }
+  .adventure-portrait {
+    grid-row: 1/span 3;
+  }
+  .adventure-portrait figcaption {
+    font-size: 0.6rem;
+  }
+  .adventure-intro h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin: 0;
+  }
+  .adventure-intro .adventure-role {
+    margin: 0;
+  }
+  .adventure-character .adventure-dialog,
+  .adventure-character .adventure-actions {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .adventure-section {
+    margin-top: 36px;
+  }
+  .adventure-section-title {
+    display: block;
+  }
+  .adventure-section-title > p {
+    margin: 0.55rem 0 0;
+  }
+  .adventure-missions,
+  .adventure-featured .adventure-mission-body,
+  .adventure-experiments,
+  .adventure-inventory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adventure-mission-body {
+    padding: 12px;
+  }
+  .adventure-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adventure-contact > img {
+    width: 54px;
+    height: 54px;
+  }
+}
+@media (max-width: 360px) {
+  .adventure-shell {
+    width: calc(100% - 28px);
+  }
+  .adventure-nav a {
+    font-size: 0.82rem;
+  }
+  .adventure-bsp-steps button span {
+    display: none;
+  }
+  .adventure-record {
+    padding: 8px;
+    gap: 6px;
+  }
+  .adventure-record dd {
+    font-size: 1.1rem;
+  }
+}

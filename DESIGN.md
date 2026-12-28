@@ -95,11 +95,12 @@ Cada seção tem o próprio CSS em `app/styles/<seção>.css`.
 | 2026-11-18 | Relógio retrô de 8 fps no lugar de animações infinitas  | CPU com a página parada no Firefox caiu de ~25% para ~3,5%                        |
 | 2026-11-27 | Diário por projeto em `/missoes/[id]`                   | Mostrar decisões e problemas reais de cada projeto, não só a lista de tecnologias |
 
-## Variante experimental: Caderno de laboratório
+## Home: ficha, missões e inventário
 
-Na branch `feat/caderno-de-laboratorio`, a home tem uma direção editorial:
-papel claro, verde musgo, títulos serifados, figuras técnicas em vetor e índice
-numerado de projetos. A figura principal mostra três quadros vetoriais do mesmo BSP do DunGenLab: divisão, salas e corredores. O índice mantém a ilustração esquemática. A figura é estática até a pessoa escolher outra etapa.
-A entrada QALO-K divulga apenas o tema da pesquisa, sem dados ou resultados.
-O tema escuro e a tradução EN/PT usam as preferências existentes. As páginas
-em `/missoes/[id]` mantêm o design RPG e o conteúdo original nesta etapa.
+A home retoma a paleta Brasa em grafite (padrão) e pergaminho quente (opção).
+A ficha apresenta nome, função, foto e contagens reais dos projetos; o registro
+de missões mostra os prints originais quando disponíveis, tecnologias e links
+diretos. A seção Pesquisa inclui a demonstração interativa em três quadros do
+mesmo BSP de DunGenLab, além do tema de pesquisa QALO-K sem divulgar resultados.
+Os controles são botões reais com foco, estado selecionado e alvos de toque de
+44px; os links de missão são âncoras comuns. O conteúdo não depende de animação.

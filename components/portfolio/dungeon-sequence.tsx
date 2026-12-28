@@ -31,8 +31,14 @@ export function DungeonSequence() {
     },
   ];
   return (
-    <figure className="notebook-figure notebook-bsp">
-      <div className="notebook-grid notebook-bsp-map">
+    <figure className="pixel-panel adventure-bsp">
+      <div className="adventure-window-bar">
+        <span className="rpg-kicker">
+          {t('Dungeon experiment', 'Experimento de masmorra')}
+        </span>
+        <span className="adventure-id">BSP</span>
+      </div>
+      <div className="adventure-grid adventure-bsp-map">
         <svg
           aria-hidden="true"
           viewBox="-1 -1 58 34"
@@ -61,12 +67,18 @@ export function DungeonSequence() {
         </svg>
       </div>
 
-      <div className="notebook-bsp-notes">
-        <p className="notebook-bsp-title">
+      <div className="adventure-bsp-notes">
+        <p className="adventure-bsp-title">
           {t('How a dungeon is born', 'Como nasce uma masmorra')}
         </p>
+        <p className="adventure-bsp-instruction">
+          {t(
+            'Choose a step to reveal the same map.',
+            'Escolha uma etapa para revelar o mesmo mapa.',
+          )}
+        </p>
         <fieldset
-          className="notebook-bsp-steps"
+          className="adventure-bsp-steps"
           aria-label={t('Generation steps', 'Etapas da geração')}
         >
           {stages.map(({ name }, index) => (
@@ -81,7 +93,7 @@ export function DungeonSequence() {
           ))}
         </fieldset>
         <p
-          className="notebook-bsp-caption"
+          className="adventure-bsp-caption"
           aria-live="polite"
           aria-atomic="true"
         >
@@ -90,7 +102,7 @@ export function DungeonSequence() {
         </p>
       </div>
       <figcaption>
-        <span>Fig. 01 / DunGenLab</span>
+        <span>DunGenLab / BSP</span>
         <span>Seed: caderno-bsp · 56 × 32</span>
       </figcaption>
     </figure>
