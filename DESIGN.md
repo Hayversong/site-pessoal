@@ -110,3 +110,26 @@ Em telas amplas, a ficha e a demonstração BSP formam uma primeira dobra em
 duas colunas, e o registro contém pares de missões compactas com as capturas
 originais em linhas de destaque. Pesquisa e competências aproveitam espaço
 lateral; a versão móvel preserva a ordem de leitura em uma coluna.
+
+## Paletas de evolução Brasa
+
+As três propostas abaixo se baseiam em paletas limitadas dos menus RPG retrô,
+com separação entre tons de interface e estados semânticos. A escolhida é
+**Forja de Latão**, por preservar o calor Brasa com acento menos saturado.
+
+| Papel | Forja de Latão (aplicada) | Cripta ametista (alternativa) | Manuscrito vinho (alternativa) |
+| --- | --- | --- | --- |
+| Fundo escuro | #141210 | #181622 | #1A1216 |
+| Superfície | #211D18 | #292436 | #351E26 |
+| Texto | #F5ECD8 | #F4E8D6 | #F8EAD5 |
+| Destaque | #E5B875 | #E7B56A | #E4BC78 |
+| Borda | #8B6948 | #8779A1 | #A36B75 |
+| Sucesso | #9BC5A0 | #9FC9AC | #A6C99C |
+| Estudo/informação | #B3BDDE | #B7C6E8 | #BCC4E3 |
+| Atenção/erro | #E59186 | #EF9E93 | #F2A39A |
+
+A alternativa clara aplicada é pergaminho #EBDDCA, superfície #FFF3DD, tinta
+#33251F, cobre #7A421F e borda #8A6745. O destaque escolhido fica na ficha: couro
+#2C211F e placa #432B25 escuros, couro claro #F6E4C8 com placa #65392F; molduras
+em latão #C6A16B / bronze #95652F. Sem brilho ou fundos texturizados. Os estados
+continuam acompanhados de texto, não de cor isolada.
