@@ -341,3 +341,13 @@
 .mission-skip:focus {
   transform: translateY(0);
 }
+
+/* Let real visual records use widescreen space without lengthening prose. */
+@media (min-width: 1280px) {
+  .mission.section-shell {
+    width: min(calc(100% - clamp(48px, 6vw, 112px)), 94rem);
+  }
+  .mission-layout {
+    grid-template-columns: minmax(17rem, 22%) minmax(0, 1fr);
+  }
+}

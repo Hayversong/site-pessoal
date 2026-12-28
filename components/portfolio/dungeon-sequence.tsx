@@ -31,7 +31,7 @@ export function DungeonSequence() {
     },
   ];
   return (
-    <figure className="pixel-panel adventure-bsp">
+    <figure className="pixel-panel adventure-bsp" id="experimento-bsp">
       <div className="adventure-window-bar">
         <span className="rpg-kicker">
           {t('Dungeon experiment', 'Experimento de masmorra')}

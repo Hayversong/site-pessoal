@@ -4,7 +4,7 @@
   background-color: var(--background);
 }
 .adventure-shell {
-  width: min(calc(100% - 40px), 70rem);
+  width: min(calc(100% - clamp(40px, 5vw, 96px)), 110rem);
   margin-inline: auto;
 }
 .adventure :is(a, button):focus-visible,
@@ -69,6 +69,10 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0.5rem;
+}
+.adventure-overview {
+  display: grid;
+  gap: 24px;
 }
 .adventure-hero {
   border-top-color: var(--primary);
@@ -290,11 +294,17 @@ html.light .adventure-window-bar .rpg-kicker {
   padding: 0.4rem 0.6rem;
   border-top: 1px solid var(--panel-border);
 }
-.adventure-experiments {
+.adventure-support {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 18px;
+  gap: 0 32px;
   align-items: start;
+}
+.adventure-research-link {
+  margin-top: 16px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
 }
 .adventure-research-copy {
   padding: 20px 18px;
@@ -314,6 +324,12 @@ html.light .adventure-window-bar .rpg-kicker {
 .adventure-bsp {
   margin: 0;
   min-width: 0;
+  scroll-margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.adventure-bsp figcaption {
+  margin-top: auto;
 }
 .adventure-grid {
   color: var(--primary);
@@ -327,6 +343,7 @@ html.light .adventure-window-bar .rpg-kicker {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 300px;
 }
 .adventure-bsp-map {
   padding: clamp(12px, 2vw, 24px);
@@ -435,7 +452,87 @@ html.light .adventure-window-bar .rpg-kicker {
   color: var(--muted-foreground);
   font-size: 0.9rem;
 }
-@media (max-width: 900px) {
+@media (min-width: 1000px) {
+  .adventure-overview {
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .adventure-hero {
+    display: flex;
+    flex-direction: column;
+  }
+  .adventure-character {
+    flex: 1;
+    align-content: space-between;
+    grid-template-columns: minmax(110px, 25%) minmax(0, 1fr);
+    padding: clamp(20px, 2vw, 32px);
+    gap: 24px;
+  }
+  .adventure-bsp-map {
+    flex: 1;
+    display: grid;
+    place-items: center;
+  }
+  .adventure-bsp-map svg {
+    max-height: 260px;
+  }
+  .adventure-intro h1 {
+    font-size: clamp(2.6rem, 4.3vw, 4.5rem);
+  }
+  .adventure-record {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-left: 0;
+    border-top: 2px solid var(--panel-border);
+    padding: 16px 0 0;
+  }
+  .adventure-record div {
+    border-bottom: 0;
+    border-right: 1px solid var(--panel-border);
+    padding: 0 12px 0 0;
+  }
+  .adventure-support {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  }
+  .adventure-mission-copy p {
+    max-width: 75ch;
+  }
+}
+@media (min-width: 1180px) {
+  .adventure-missions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adventure-featured {
+    grid-column: 1/-1;
+    grid-template-columns: minmax(160px, 12%) minmax(0, 1fr);
+  }
+  .adventure-featured .adventure-mission-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+    padding: 24px 32px;
+  }
+  .adventure-mission:not(.adventure-featured) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .adventure-mission:not(.adventure-featured) > .adventure-window-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .adventure-mission:nth-child(3),
+  .adventure-mission:nth-child(6) {
+    border-left: 2px solid var(--panel-border);
+  }
+  .adventure-mission:not(.adventure-featured) .adventure-mission-body {
+    padding: 24px;
+  }
+}
+@media (max-width: 999px) {
   .adventure-character {
     grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
   }
@@ -505,6 +602,15 @@ html.light .adventure-window-bar .rpg-kicker {
     grid-column: 1/-1;
     margin: 0;
   }
+  .adventure-bsp-map {
+    padding: 8px;
+  }
+  .adventure-bsp-map svg {
+    max-height: 155px;
+  }
+  .adventure-bsp-notes {
+    padding: 10px 12px;
+  }
   .adventure-section {
     margin-top: 36px;
   }
@@ -516,7 +622,6 @@ html.light .adventure-window-bar .rpg-kicker {
   }
   .adventure-mission,
   .adventure-featured .adventure-mission-body,
-  .adventure-experiments,
   .adventure-inventory {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -546,6 +651,9 @@ html.light .adventure-window-bar .rpg-kicker {
   }
   .adventure-nav a {
     font-size: 0.82rem;
+  }
+  .adventure-intro h1 {
+    font-size: clamp(1.65rem, 8.2vw, 2rem);
   }
   .adventure-bsp-steps button span {
     display: none;

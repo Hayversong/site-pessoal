@@ -136,87 +136,90 @@ export default function Home() {
           </nav>
         </header>
         <main id="conteudo" tabIndex={-1}>
-          <section
-            className="adventure-hero pixel-panel"
-            aria-labelledby="adventure-title"
-          >
-            <div className="adventure-window-bar">
-              <span className="rpg-kicker">
-                <span aria-hidden="true">◆</span>{' '}
-                {t('Character sheet', 'Ficha do personagem')}
-              </span>
-              <span className="adventure-id">HAYLIGHT-001</span>
-            </div>
-            <div className="adventure-character">
-              <figure className="adventure-portrait">
-                <img
-                  src="/hayth-profile.webp"
-                  alt={t('Portrait of Hayverson', 'Retrato de Hayverson')}
-                  width="480"
-                  height="640"
-                  decoding="async"
-                />
-                <figcaption>{t('Player 01', 'Jogador 01')}</figcaption>
-              </figure>
-              <div className="adventure-intro">
-                <p className="rpg-kicker">
-                  {t(
-                    'Developer · Game creator',
-                    'Desenvolvedor · Criador de jogos',
-                  )}
-                </p>
-                <h1 id="adventure-title" className="rpg-title">
-                  Hayverson Monteiro
-                </h1>
-                <p className="adventure-role">
-                  {t(
-                    'Full-stack developer · Frontend focus',
-                    'Desenvolvedor fullstack · Foco em frontend',
-                  )}
-                </p>
-                <p className="adventure-dialog">
-                  {t(
-                    'I build accessible interfaces, web applications and games. I document technical decisions, experiments and what I learn along the way.',
-                    'Crio interfaces acessíveis, aplicações web e jogos. Registro as decisões técnicas, os experimentos e o que aprendo no caminho.',
-                  )}
-                </p>
-                <div className="adventure-actions">
-                  <a className="pixel-btn" href="#projetos">
-                    <span aria-hidden="true">▶</span>
-                    {t('Explore projects', 'Explorar projetos')}
-                  </a>
-                  <a
-                    className="pixel-btn"
-                    data-variant="ghost"
-                    href="https://github.com/Hayversong"
-                  >
-                    GitHub ↗
-                  </a>
-                  <a
-                    className="pixel-btn"
-                    data-variant="ghost"
-                    href="https://hayversong.itch.io"
-                  >
-                    itch.io ↗
-                  </a>
-                </div>
+          <div className="adventure-overview">
+            <section
+              className="adventure-hero pixel-panel"
+              aria-labelledby="adventure-title"
+            >
+              <div className="adventure-window-bar">
+                <span className="rpg-kicker">
+                  <span aria-hidden="true">◆</span>{' '}
+                  {t('Character sheet', 'Ficha do personagem')}
+                </span>
+                <span className="adventure-id">HAYLIGHT-001</span>
               </div>
-              <dl className="adventure-record">
-                <div>
-                  <dt>{t('Missions', 'Missões')}</dt>
-                  <dd>{String(projects.length).padStart(2, '0')}</dd>
+              <div className="adventure-character">
+                <figure className="adventure-portrait">
+                  <img
+                    src="/hayth-profile.webp"
+                    alt={t('Portrait of Hayverson', 'Retrato de Hayverson')}
+                    width="480"
+                    height="640"
+                    decoding="async"
+                  />
+                  <figcaption>{t('Player 01', 'Jogador 01')}</figcaption>
+                </figure>
+                <div className="adventure-intro">
+                  <p className="rpg-kicker">
+                    {t(
+                      'Developer · Game creator',
+                      'Desenvolvedor · Criador de jogos',
+                    )}
+                  </p>
+                  <h1 id="adventure-title" className="rpg-title">
+                    Hayverson Monteiro
+                  </h1>
+                  <p className="adventure-role">
+                    {t(
+                      'Full-stack developer · Frontend focus',
+                      'Desenvolvedor fullstack · Foco em frontend',
+                    )}
+                  </p>
+                  <p className="adventure-dialog">
+                    {t(
+                      'I build accessible interfaces, web applications and games. I document technical decisions, experiments and what I learn along the way.',
+                      'Crio interfaces acessíveis, aplicações web e jogos. Registro as decisões técnicas, os experimentos e o que aprendo no caminho.',
+                    )}
+                  </p>
+                  <div className="adventure-actions">
+                    <a className="pixel-btn" href="#projetos">
+                      <span aria-hidden="true">▶</span>
+                      {t('Explore projects', 'Explorar projetos')}
+                    </a>
+                    <a
+                      className="pixel-btn"
+                      data-variant="ghost"
+                      href="https://github.com/Hayversong"
+                    >
+                      GitHub ↗
+                    </a>
+                    <a
+                      className="pixel-btn"
+                      data-variant="ghost"
+                      href="https://hayversong.itch.io"
+                    >
+                      itch.io ↗
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <dt>{t('Live or finished', 'No ar ou concluídas')}</dt>
-                  <dd>{String(completed).padStart(2, '0')}</dd>
-                </div>
-                <div>
-                  <dt>{t('Focus', 'Foco')}</dt>
-                  <dd>Web / Games</dd>
-                </div>
-              </dl>
-            </div>
-          </section>
+                <dl className="adventure-record">
+                  <div>
+                    <dt>{t('Missions', 'Missões')}</dt>
+                    <dd>{String(projects.length).padStart(2, '0')}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('Live or finished', 'No ar ou concluídas')}</dt>
+                    <dd>{String(completed).padStart(2, '0')}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('Focus', 'Foco')}</dt>
+                    <dd>Web / Games</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+            <DungeonSequence />
+          </div>
 
           <section
             id="projetos"
@@ -246,23 +249,22 @@ export default function Home() {
             </ul>
           </section>
 
-          <section
-            id="pesquisa"
-            className="adventure-section"
-            aria-labelledby="adventure-research"
-          >
-            <header className="adventure-section-title">
-              <div>
-                <p className="rpg-kicker">
-                  02 / {t('Discovery', 'Descobertas')}
-                </p>
-                <h2 id="adventure-research" className="rpg-title">
-                  {t('Research and experiments', 'Pesquisa e experimentos')}
-                </h2>
-              </div>
-            </header>
-            <div className="adventure-experiments">
-              <DungeonSequence />
+          <div className="adventure-support">
+            <section
+              id="pesquisa"
+              className="adventure-section"
+              aria-labelledby="adventure-research"
+            >
+              <header className="adventure-section-title">
+                <div>
+                  <p className="rpg-kicker">
+                    02 / {t('Discovery', 'Descobertas')}
+                  </p>
+                  <h2 id="adventure-research" className="rpg-title">
+                    {t('Research and experiments', 'Pesquisa e experimentos')}
+                  </h2>
+                </div>
+              </header>
               <article className="adventure-research">
                 <header className="adventure-window-bar">
                   <span className="rpg-kicker">
@@ -283,45 +285,54 @@ export default function Home() {
                   </p>
                 </div>
               </article>
-            </div>
-          </section>
+              <a
+                href="#experimento-bsp"
+                className="pixel-btn adventure-research-link"
+                data-variant="ghost"
+              >
+                {t('DunGenLab · BSP experiment', 'DunGenLab · Experimento BSP')}
+              </a>
+            </section>
 
-          <section
-            id="competencias"
-            className="adventure-section"
-            aria-labelledby="adventure-skills"
-          >
-            <header className="adventure-section-title">
-              <div>
-                <p className="rpg-kicker">
-                  03 / {t('Inventory', 'Inventário')}
-                </p>
-                <h2 id="adventure-skills" className="rpg-title">
-                  {t('Skills', 'Competências')}
-                </h2>
-              </div>
-            </header>
-            <ul className="adventure-inventory pixel-panel">
-              {skillGroups.map((group) => (
-                <li key={group.name}>
-                  <h3 className="rpg-kicker">
-                    {group.name === 'Dados'
-                      ? t('Data', 'Dados')
-                      : group.name === 'Ferramentas'
-                        ? t('Tools', 'Ferramentas')
-                        : group.name}
-                  </h3>
-                  <ul className="quest-items">
-                    {group.skills.map((skill) => (
-                      <li key={skill} className="quest-item">
-                        {skill === 'APIs REST' ? t('REST APIs', skill) : skill}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </section>
+            <section
+              id="competencias"
+              className="adventure-section"
+              aria-labelledby="adventure-skills"
+            >
+              <header className="adventure-section-title">
+                <div>
+                  <p className="rpg-kicker">
+                    03 / {t('Inventory', 'Inventário')}
+                  </p>
+                  <h2 id="adventure-skills" className="rpg-title">
+                    {t('Skills', 'Competências')}
+                  </h2>
+                </div>
+              </header>
+              <ul className="adventure-inventory pixel-panel">
+                {skillGroups.map((group) => (
+                  <li key={group.name}>
+                    <h3 className="rpg-kicker">
+                      {group.name === 'Dados'
+                        ? t('Data', 'Dados')
+                        : group.name === 'Ferramentas'
+                          ? t('Tools', 'Ferramentas')
+                          : group.name}
+                    </h3>
+                    <ul className="quest-items">
+                      {group.skills.map((skill) => (
+                        <li key={skill} className="quest-item">
+                          {skill === 'APIs REST'
+                            ? t('REST APIs', skill)
+                            : skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
 
           <section
             id="contato"

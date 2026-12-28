@@ -121,7 +121,7 @@ html.dark {
 
   body {
     @apply bg-background font-sans text-foreground;
-    min-width: 320px;
+    min-width: 0;
   }
 
   ::selection {

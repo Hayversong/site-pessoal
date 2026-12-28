@@ -105,3 +105,8 @@ diretos. A seção Pesquisa inclui a demonstração interativa em três quadros 
 mesmo BSP de DunGenLab, além do tema de pesquisa QALO-K sem divulgar resultados.
 Os controles são botões reais com foco, estado selecionado e alvos de toque de
 44px; os links de missão são âncoras comuns. O conteúdo não depende de animação.
+
+Em telas amplas, a ficha e a demonstração BSP formam uma primeira dobra em
+duas colunas, e o registro contém pares de missões compactas com as capturas
+originais em linhas de destaque. Pesquisa e competências aproveitam espaço
+lateral; a versão móvel preserva a ordem de leitura em uma coluna.
