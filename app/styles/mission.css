@@ -325,3 +325,29 @@
     padding: 1rem;
   }
 }
+
+.mission-skip {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 1rem;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  border: var(--pixel) solid var(--panel-border);
+  transform: translateY(-150%);
+}
+.mission-skip:focus {
+  transform: translateY(0);
+}
+
+/* Let real visual records use widescreen space without lengthening prose. */
+@media (min-width: 1280px) {
+  .mission.section-shell {
+    width: min(calc(100% - clamp(48px, 6vw, 112px)), 94rem);
+  }
+  .mission-layout {
+    grid-template-columns: minmax(17rem, 22%) minmax(0, 1fr);
+  }
+}

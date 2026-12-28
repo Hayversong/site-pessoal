@@ -17,12 +17,14 @@ const pixelifySans = Pixelify_Sans({
   variable: '--font-pixelify',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  preload: false,
 });
 
 const silkscreen = Silkscreen({
   variable: '--font-silkscreen',
   subsets: ['latin'],
   weight: ['400', '700'],
+  preload: false,
 });
 
 const siteUrl =
@@ -73,7 +75,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('hayversong-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.classList.add(t)}catch(e){document.documentElement.classList.add(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}try{if(sessionStorage.getItem('warp-arrival')){sessionStorage.removeItem('warp-arrival');document.documentElement.dataset.warp='arriving'}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('hayversong-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.classList.add(t)}catch(e){document.documentElement.classList.add('dark')}try{if(sessionStorage.getItem('warp-arrival')){sessionStorage.removeItem('warp-arrival');document.documentElement.dataset.warp='arriving'}}catch(e){}`,
           }}
         />
       </head>

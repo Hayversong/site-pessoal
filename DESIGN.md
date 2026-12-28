@@ -12,7 +12,7 @@ Referência visual do portfólio. Antes de mudar cores, fontes, espaçamento ou 
 
 - **Tema:** RPG retrô de 16 bits. A interface lembra os menus de um JRPG: janelas com borda dupla, cursor ▶, ficha de personagem, registro de missões e inventário.
 - **Sem neon:** nada de brilho, glow ou gradiente saturado. A profundidade vem de sombras sólidas deslocadas e bordas, como em pixel art.
-- **Decoração:** intencional. Textura leve de dithering no fundo, bordas pixeladas, ícones simples.
+- **Decoração:** intencional. Fundo sólido sem padrões decorativos, bordas pixeladas e ícones simples. Grades são reservadas para mapas e visualizações funcionais.
 - **Regra de ouro:** o conteúdo real (projetos, código, aprendizados) vem primeiro. O vocabulário de RPG enfeita, não substitui a informação.
 
 ## Tipografia
@@ -51,7 +51,7 @@ Paleta Brasa, definida como tokens em `app/globals.css`. Use sempre os tokens, n
 - `.rpg-cursor`: mostra ▶ à esquerda no hover, no foco, em `aria-current="location"` e em `aria-pressed="true"`.
 - `.stat-bar`: barra segmentada. Controle com `--value` (0 a 1) e `--bar-color`. Dentro de um `ScrollReveal`, enche quando aparece.
 - `.rpg-kicker` e `.rpg-title`: rótulo e título de seção.
-- `.bg-dither`: textura de fundo.
+- `.bg-dither`: textura histórica; não usar nas páginas do portfólio.
 
 Efeitos de jogo ficam em `lib/retro-fx.ts` e `app/styles/retro-fx.css`:
 
@@ -94,3 +94,42 @@ Cada seção tem o próprio CSS em `app/styles/<seção>.css`.
 | 2026-11-14 | Tema RPG retrô 16-bit sem neon, mantendo a paleta Brasa | Dar identidade própria ao portfólio, ligada ao lado de desenvolvimento de jogos   |
 | 2026-11-18 | Relógio retrô de 8 fps no lugar de animações infinitas  | CPU com a página parada no Firefox caiu de ~25% para ~3,5%                        |
 | 2026-11-27 | Diário por projeto em `/missoes/[id]`                   | Mostrar decisões e problemas reais de cada projeto, não só a lista de tecnologias |
+
+## Home: ficha, missões e inventário
+
+A home retoma a paleta Brasa em grafite (padrão) e pergaminho quente (opção).
+A ficha apresenta nome, função, foto e contagens reais dos projetos. O registro
+de missões é uma folha contínua com divisórias, hierarquia e prints originais
+quando disponíveis, tecnologias e links
+diretos. A seção Pesquisa inclui a demonstração interativa em três quadros do
+mesmo BSP de DunGenLab, além do tema de pesquisa QALO-K sem divulgar resultados.
+Os controles são botões reais com foco, estado selecionado e alvos de toque de
+44px; os links de missão são âncoras comuns. O conteúdo não depende de animação.
+
+Em telas amplas, a ficha e a demonstração BSP formam uma primeira dobra em
+duas colunas, e o registro contém pares de missões compactas com as capturas
+originais em linhas de destaque. Pesquisa e competências aproveitam espaço
+lateral; a versão móvel preserva a ordem de leitura em uma coluna.
+
+## Paletas de evolução Brasa
+
+As três propostas abaixo se baseiam em paletas limitadas dos menus RPG retrô,
+com separação entre tons de interface e estados semânticos. A escolhida é
+**Forja de Latão**, por preservar o calor Brasa com acento menos saturado.
+
+| Papel | Forja de Latão (aplicada) | Cripta ametista (alternativa) | Manuscrito vinho (alternativa) |
+| --- | --- | --- | --- |
+| Fundo escuro | #141210 | #181622 | #1A1216 |
+| Superfície | #211D18 | #292436 | #351E26 |
+| Texto | #F5ECD8 | #F4E8D6 | #F8EAD5 |
+| Destaque | #E5B875 | #E7B56A | #E4BC78 |
+| Borda | #8B6948 | #8779A1 | #A36B75 |
+| Sucesso | #9BC5A0 | #9FC9AC | #A6C99C |
+| Estudo/informação | #B3BDDE | #B7C6E8 | #BCC4E3 |
+| Atenção/erro | #E59186 | #EF9E93 | #F2A39A |
+
+A alternativa clara aplicada é pergaminho #EBDDCA, superfície #FFF3DD, tinta
+#33251F, cobre #7A421F e borda #8A6745. O destaque escolhido fica na ficha: couro
+#2C211F e placa #432B25 escuros, couro claro #F6E4C8 com placa #65392F; molduras
+em latão #C6A16B / bronze #95652F. Sem brilho ou fundos texturizados. Os estados
+continuam acompanhados de texto, não de cor isolada.

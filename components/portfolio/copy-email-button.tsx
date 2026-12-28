@@ -53,7 +53,9 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
         range.selectNodeContents(emailNode);
         selection.removeAllRanges();
         selection.addRange(range);
-        setStatus('selected');
+        setStatus(
+          selection.toString().trim() === email ? 'selected' : 'failed',
+        );
       } else {
         setStatus('failed');
       }

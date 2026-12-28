@@ -7,10 +7,15 @@ import type { Project } from '@/data/projects';
 type ProjectLinksProps = {
   project: Project;
   className?: string;
+  secondary?: boolean;
 };
 
 // Demo, código e itch.io. O primeiro link disponível é o principal; os outros ficam como secundários.
-export function ProjectLinks({ project, className }: ProjectLinksProps) {
+export function ProjectLinks({
+  project,
+  className,
+  secondary = false,
+}: ProjectLinksProps) {
   const t = useTranslation();
   if (!project.demoUrl && !project.repository && !project.itchUrl) return null;
 
@@ -26,6 +31,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
             `Abrir a demo do projeto ${project.title}`,
           )}
           className="pixel-btn"
+          data-variant={secondary ? 'ghost' : undefined}
         >
           <Play aria-hidden="true" />
           {t('View demo', 'Ver demo')}
@@ -43,7 +49,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
             `Explorar o código do projeto ${project.title} no GitHub`,
           )}
           className="pixel-btn"
-          data-variant={project.demoUrl ? 'ghost' : undefined}
+          data-variant={secondary || project.demoUrl ? 'ghost' : undefined}
         >
           <Code2 aria-hidden="true" />
           {t('View code', 'Explorar código')}
@@ -62,7 +68,9 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           )}
           className="pixel-btn"
           data-variant={
-            project.demoUrl || project.repository ? 'ghost' : undefined
+            secondary || project.demoUrl || project.repository
+              ? 'ghost'
+              : undefined
           }
         >
           <Joystick aria-hidden="true" />

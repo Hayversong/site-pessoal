@@ -56,6 +56,10 @@ export function RetroEffects() {
       if (!link || link.target || link.hasAttribute('download')) return;
       if (link.origin !== window.location.origin) return;
 
+      // O Caderno não usa o efeito RPG de chegada; sua navegação é nativa.
+      if (link.pathname === '/' || link.classList.contains('mission-skip'))
+        return;
+
       // Outra página do site: fecha a tela antes de trocar.
       if (link.pathname !== window.location.pathname) {
         event.preventDefault();

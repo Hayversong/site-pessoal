@@ -127,6 +127,7 @@
 }
 
 .copy-email-address {
+  user-select: text;
   min-width: 0;
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.78rem;
