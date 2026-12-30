@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
+import type { ArcadeCue } from './arcade-audio';
 import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from '@/components/language';
 import { ProjectLinks } from '@/components/portfolio/project-links';
@@ -9,10 +10,20 @@ import { getProjectNumber, statusLabel, type Project } from '@/data/projects';
 
 const colors = [0x476e58, 0x903f31, 0x81733d, 0x535f89, 0x735d82, 0xa0763c];
 
-export function CartridgeRoom({ projects }: { projects: Project[] }) {
+export function CartridgeRoom({
+  projects,
+  selected,
+  onSelect,
+  onCue,
+}: {
+  projects: Project[];
+  selected: number;
+  onSelect: (index: number) => void;
+  onCue: (cue: ArcadeCue) => void;
+}) {
   const t = useTranslation();
-  const [selected, setSelected] = useState(0);
   const details = useRef<HTMLElement>(null);
+  const machine = useRef<HTMLDivElement>(null);
   const project = projects[selected];
   const entries = useMemo(
     () =>
@@ -24,16 +35,13 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
     [projects],
   );
   const choose = (index: number) =>
-    setSelected((index + projects.length) % projects.length);
-  function chooseAndReveal(index: number) {
+    onSelect((index + projects.length) % projects.length);
+  function chooseAndReveal(index: number, pointer: boolean) {
     choose(index);
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      details.current?.scrollIntoView({
-        block: 'start',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
-      });
+    // Keep the actual boot sequence visible on phones. Keyboard users retain
+    // focus on the selected cartridge and get the updated live project details.
+    if (pointer && window.matchMedia('(max-width: 900px)').matches) {
+      machine.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
   return (
@@ -91,7 +99,7 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
           </a>
         </div>
         <div className="game-deck-body">
-          <div className="game-machine">
+          <div className="game-machine" ref={machine}>
             <div className="game-machine-label">
               <span>HAYVISION / 16</span>
               <span className="game-machine-power">
@@ -102,13 +110,14 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
             <ArcadeScene
               entries={entries}
               selected={selected}
-              onSelect={chooseAndReveal}
+              onSelect={choose}
+              onCue={onCue}
             />
             <div className="game-machine-instruction">
               <span>
                 {t(
-                  'Click a cartridge in the scene, or select one below.',
-                  'Clique em um cartucho na cena ou escolha um abaixo.',
+                  'Choose a cartridge to start its project, in the scene or on the shelf.',
+                  'Escolha um cartucho para iniciar o projeto, na cena ou na estante.',
                 )}
               </span>
               <span>16-BIT / 01</span>
@@ -120,6 +129,9 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
               </span>
               {t('View details ↓', 'Ver informações ↓')}
             </a>
+            <p className="game-machine-summary" aria-live="polite">
+              {project.description}
+            </p>
           </div>
 
           <div className="game-library">
@@ -160,7 +172,7 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
                     `Select ${item.title}`,
                     `Selecionar ${item.title}`,
                   )}
-                  onClick={() => chooseAndReveal(index)}
+                  onClick={(event) => chooseAndReveal(index, event.detail > 0)}
                 >
                   <span className="game-cartridge-shell">
                     <img
@@ -196,7 +208,7 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
             <div className="game-active-header">
               <span>
                 <span className="arcade-led" />
-                {t('CARTRIDGE LOADED', 'CARTUCHO INSERIDO')}
+                {t('SELECTED CARTRIDGE', 'CARTUCHO SELECIONADO')}
               </span>
               <span>HAY-{getProjectNumber(project)}</span>
             </div>

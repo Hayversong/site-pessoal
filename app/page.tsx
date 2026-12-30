@@ -1,9 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowUp, Code2, BriefcaseBusiness } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowUp,
+  Code2,
+  BriefcaseBusiness,
+  Volume2,
+  VolumeX,
+  Gamepad2,
+} from 'lucide-react';
 import { LanguageToggle, useTranslation } from '@/components/language';
 import { CartridgeRoom } from '@/components/portfolio/cartridge-room';
+import { useArcadeAudio } from '@/components/portfolio/arcade-audio';
 import { DungeonSequence } from '@/components/portfolio/dungeon-sequence';
 import { CopyEmailButton } from '@/components/portfolio/copy-email-button';
 import { ThemeToggle } from '@/components/portfolio/theme-toggle';
@@ -16,14 +25,37 @@ import {
 } from '@/data/projects';
 import { skillGroups } from '@/data/skills';
 
-function CatalogRow({ project }: { project: Project }) {
+function CatalogRow({
+  project,
+  onLoad,
+  loaded,
+}: {
+  project: Project;
+  onLoad: (id: string) => void;
+  loaded: boolean;
+}) {
   const t = useTranslation();
   return (
     <li className="arcade-catalog-row">
       <a
         className="arcade-cover-link"
-        href={`/missoes/${project.id}`}
-        aria-label={t(`Read ${project.title}`, `Ler ${project.title}`)}
+        href={`/?cartucho=${project.id}#cartuchos`}
+        onClick={(event) => {
+          if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.button !== 0
+          )
+            return;
+          event.preventDefault();
+          onLoad(project.id);
+        }}
+        aria-label={t(
+          `Load ${project.title} into the console`,
+          `Inserir ${project.title} no console`,
+        )}
       >
         <img
           src={`/media/cartuchos/${project.id}.webp`}
@@ -38,6 +70,12 @@ function CatalogRow({ project }: { project: Project }) {
         <div className="arcade-catalog-meta">
           <span>HAY-{getProjectNumber(project)}</span>
           <span>{statusLabel(project.status, t)}</span>
+          {loaded && (
+            <span className="catalog-loaded">
+              <span className="arcade-led" />
+              {t('Inserted', 'Inserido')}
+            </span>
+          )}
         </div>
         <h3>
           <a href={`/missoes/${project.id}`}>
@@ -51,6 +89,14 @@ function CatalogRow({ project }: { project: Project }) {
           ))}
         </ul>
         <div className="arcade-project-actions">
+          <button
+            type="button"
+            className="catalog-insert"
+            onClick={() => onLoad(project.id)}
+          >
+            {t('Load cartridge', 'Inserir cartucho')}{' '}
+            <Gamepad2 size={16} aria-hidden="true" />
+          </button>
           <a href={`/missoes/${project.id}`} className="arcade-text-link">
             {t('Read project', 'Ver projeto')}{' '}
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -70,6 +116,36 @@ export default function Home() {
   const t = useTranslation();
   const projects = getProjects(t);
   const [activeSection, setActiveSection] = useState('cartuchos');
+  const [selected, setSelected] = useState(0);
+  const sound = useArcadeAudio();
+  const loadedProject = projects[selected];
+  useEffect(() => {
+    const restore = () => {
+      const id = new URL(window.location.href).searchParams.get('cartucho');
+      const index = projects.findIndex((project) => project.id === id);
+      if (index >= 0) setSelected(index);
+    };
+    restore();
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [projects]);
+  function selectProject(index: number, returnToConsole = false) {
+    sound.arm();
+    setSelected(index);
+    const url = new URL(window.location.href);
+    url.searchParams.set('cartucho', projects[index].id);
+    if (returnToConsole) url.hash = 'cartuchos';
+    window.history.replaceState(window.history.state, '', url);
+    if (returnToConsole) {
+      document
+        .getElementById('cartuchos')
+        ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  function loadProject(id: string) {
+    const index = projects.findIndex((project) => project.id === id);
+    if (index >= 0) selectProject(index, true);
+  }
   useEffect(() => {
     const ids = ['cartuchos', 'experiencia', 'projetos', 'pesquisa', 'contato'];
     let frame = 0;
@@ -86,6 +162,17 @@ export default function Home() {
         )
           active = id;
       }
+      // At the end of the document the last section cannot always reach the sticky header.
+      // Explicitly recognise the bottom instead of leaving Research highlighted.
+      const remaining =
+        document.documentElement.scrollHeight -
+        window.innerHeight -
+        window.scrollY;
+      const contact = document
+        .getElementById('contato')
+        ?.getBoundingClientRect();
+      if (remaining <= 8 && contact && contact.top < window.innerHeight)
+        active = 'contato';
       setActiveSection(active);
     };
     const scroll = () => {
@@ -161,13 +248,56 @@ export default function Home() {
             </a>
           </nav>
           <div className="arcade-header-controls">
+            <a
+              href="#cartuchos"
+              className="console-shortcut"
+              aria-label={t(
+                `Return to console: ${loadedProject.title}`,
+                `Voltar ao console: ${loadedProject.title}`,
+              )}
+            >
+              <Gamepad2 size={17} aria-hidden="true" />
+              <span>{loadedProject.title}</span>
+            </a>
+            <button
+              type="button"
+              className="sound-toggle"
+              aria-pressed={sound.enabled}
+              aria-label={
+                sound.enabled
+                  ? t('Mute sound effects', 'Silenciar efeitos sonoros')
+                  : t('Enable sound effects', 'Ativar efeitos sonoros')
+              }
+              title={
+                sound.enabled
+                  ? t('Sound on', 'Som ligado')
+                  : t('Sound off', 'Som desligado')
+              }
+              onClick={sound.toggle}
+            >
+              {sound.enabled ? (
+                <Volume2 size={18} aria-hidden="true" />
+              ) : (
+                <VolumeX size={18} aria-hidden="true" />
+              )}
+              <span>
+                {sound.enabled
+                  ? t('Sound on', 'Som ligado')
+                  : t('Sound off', 'Som desligado')}
+              </span>
+            </button>
             <ThemeToggle />
             <LanguageToggle />
           </div>
         </div>
       </header>
       <main id="conteudo" className="arcade-main" tabIndex={-1}>
-        <CartridgeRoom projects={projects} />
+        <CartridgeRoom
+          projects={projects}
+          selected={selected}
+          onSelect={selectProject}
+          onCue={sound.play}
+        />
         <section
           className="arcade-editorial"
           id="experiencia"
@@ -333,7 +463,12 @@ export default function Home() {
           </header>
           <ul className="arcade-catalog">
             {projects.map((project) => (
-              <CatalogRow key={project.id} project={project} />
+              <CatalogRow
+                key={project.id}
+                project={project}
+                onLoad={loadProject}
+                loaded={loadedProject.id === project.id}
+              />
             ))}
           </ul>
         </section>

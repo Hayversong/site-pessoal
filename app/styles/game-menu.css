@@ -691,3 +691,126 @@ html.light {
     font-size: 14.5px;
   }
 }
+
+/* The console stays the primary project selector, even outside its opening scene. */
+.sound-toggle,
+.console-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--arc-rule);
+  border-radius: 22px;
+  color: var(--arc-text);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sound-toggle:hover,
+.console-shortcut:hover,
+.sound-toggle[aria-pressed='true'] {
+  border-color: var(--arc-accent);
+  color: var(--arc-accent);
+}
+.console-shortcut span {
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catalog-insert {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  color: var(--arc-primary-text);
+  background: var(--arc-primary);
+  border: 1px solid var(--arc-primary);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.catalog-insert:hover {
+  filter: brightness(1.08);
+}
+.catalog-loaded {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--arc-accent);
+}
+.catalog-loaded .arcade-led {
+  width: 6px;
+  height: 6px;
+}
+.game-fallback-cover {
+  animation: game-fallback-boot 0.65s ease-out both;
+}
+@keyframes game-fallback-boot {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  28% {
+    opacity: 0.1;
+    transform: scaleY(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 1250px) {
+  .console-shortcut span,
+  .sound-toggle span {
+    display: none;
+  }
+  .console-shortcut {
+    min-width: 44px;
+    padding: 8px;
+  }
+  .sound-toggle {
+    min-width: 44px;
+    padding: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .console-shortcut {
+    display: none;
+  }
+  .arcade-header-controls {
+    gap: 5px;
+  }
+  .sound-toggle {
+    width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-fallback-cover {
+    animation: none;
+  }
+}
+.game-machine {
+  scroll-margin-top: 120px;
+}
+.game-machine-summary {
+  display: none;
+}
+@media (max-width: 900px) {
+  .game-machine-summary {
+    display: block;
+    color: var(--arc-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 0 12px 13px;
+  }
+}
+
+.arcade-research .adventure-bsp-steps button[aria-pressed='true'] {
+  color: var(--arc-primary-text);
+  background: var(--arc-primary);
+  border-color: var(--arc-primary);
+}

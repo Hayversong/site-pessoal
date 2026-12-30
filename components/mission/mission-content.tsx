@@ -43,7 +43,7 @@ export function MissionContent({
       <a className="mission-skip" href="#mission-content">
         {t('Skip to content', 'Pular para o conteúdo')}
       </a>
-      <MissionHeader />
+      <MissionHeader projectId={project.id} />
 
       <article
         id="mission-content"

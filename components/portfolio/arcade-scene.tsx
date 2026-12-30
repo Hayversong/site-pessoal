@@ -1,15 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { ArcadeCue } from './arcade-audio';
 
 export function ArcadeScene({
   entries,
   selected,
   onSelect,
+  onCue,
 }: {
   entries: { id: string; title: string; color: number }[];
   selected: number;
   onSelect: (index: number) => void;
+  onCue: (cue: ArcadeCue) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<{
@@ -18,17 +21,33 @@ export function ArcadeScene({
   } | null>(null);
   const selectedRef = useRef(selected);
   const callback = useRef(onSelect);
+  const cueCallback = useRef(onCue);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     callback.current = onSelect;
-  }, [onSelect]);
+    cueCallback.current = onCue;
+  }, [onSelect, onCue]);
   useEffect(() => {
+    const changed = selectedRef.current !== selected;
     selectedRef.current = selected;
-    engine.current?.select(selected);
+    if (engine.current) engine.current.select(selected);
+    else if (changed) {
+      cueCallback.current('tv-off');
+      const insert = window.setTimeout(
+        () => cueCallback.current('insert'),
+        170,
+      );
+      const boot = window.setTimeout(() => cueCallback.current('tv-on'), 260);
+      return () => {
+        window.clearTimeout(insert);
+        window.clearTimeout(boot);
+      };
+    }
   }, [selected]);
   useEffect(() => {
     const element = host.current;
     if (!element) return;
+    setReady(false);
     let cancelled = false;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const observer = new IntersectionObserver(
@@ -43,6 +62,7 @@ export function ArcadeScene({
                 entries,
                 selected: selectedRef.current,
                 onSelect: (index) => callback.current(index),
+                onCue: (cue) => cueCallback.current(cue),
                 onReady: () => setReady(true),
                 reducedMotion: motion.matches,
               });
@@ -67,7 +87,12 @@ export function ArcadeScene({
       {!ready && (
         <div className="arcade-fallback">
           <div className="arcade-fallback-tv">
-            <img src={`/media/cartuchos/${entries[selected].id}.webp`} alt="" />
+            <img
+              key={entries[selected].id}
+              className="game-fallback-cover"
+              src={`/media/cartuchos/${entries[selected].id}.webp`}
+              alt=""
+            />
           </div>
           <div className="arcade-fallback-console">HAY / 16</div>
         </div>

@@ -2,12 +2,14 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 type Entry = { id: string; title: string; color: number };
+export type ArcadeCue = 'eject' | 'insert' | 'tv-off' | 'tv-on';
 type Options = {
   entries: Entry[];
   selected: number;
   onSelect: (index: number) => void;
   onReady: () => void;
   reducedMotion: boolean;
+  onCue?: (cue: ArcadeCue) => void;
 };
 
 export function createArcadeScene(host: HTMLElement, options: Options) {
@@ -56,6 +58,8 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   let raf = 0;
   let active = true;
   let selected = options.selected;
+  let pendingSelection: number | null = null;
+  let screenPowered = true;
   let last = 0;
   let hoverX = 0,
     hoverY = 0;
@@ -83,6 +87,8 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     emissiveIntensity: 0.85,
   });
   materials.push(led);
+  const tvLed = led.clone();
+  materials.push(tvLed);
 
   function mesh(
     parent: THREE.Object3D,
@@ -200,6 +206,52 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     1.96,
     0.985,
   );
+  const screenMaterial = screen.material as THREE.MeshBasicMaterial;
+  const bootTexture = screenMaterial.map;
+  // A restrained phosphor wake-up and a cover cross-fade sit just over the glass.
+  // Both are ordinary planes; no strobe, video or post-processing pass.
+  const coverFadeMaterial = new THREE.MeshBasicMaterial({
+    map: bootTexture,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  materials.push(coverFadeMaterial);
+  const coverFade = mesh(
+    tv,
+    new THREE.PlaneGeometry(2.45, 1.63),
+    coverFadeMaterial,
+    0,
+    1.96,
+    0.987,
+  );
+  coverFade.castShadow = false;
+  coverFade.receiveShadow = false;
+  coverFade.visible = false;
+  coverFade.renderOrder = 1;
+
+  const phosphorMaterial = new THREE.MeshBasicMaterial({
+    color: 0x9db69b,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  materials.push(phosphorMaterial);
+  const phosphor = mesh(
+    tv,
+    new THREE.PlaneGeometry(2.25, 0.026),
+    phosphorMaterial,
+    0,
+    1.96,
+    0.989,
+  );
+  phosphor.castShadow = false;
+  phosphor.receiveShadow = false;
+  phosphor.visible = false;
+  phosphor.renderOrder = 2;
+
   box(tv, 3.02, 0.26, 0.18, trim, 0, 0.68, 0.76, 0.045);
   panel(
     tv,
@@ -215,7 +267,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   mesh(
     tv,
     new THREE.CylinderGeometry(0.055, 0.055, 0.035, 16),
-    led,
+    tvLed,
     1.37,
     0.7,
     0.88,
@@ -367,9 +419,8 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
         coverTextures[i] = texture;
         frontMaterials[i].map = texture;
         frontMaterials[i].needsUpdate = true;
-        if (i === selected) {
-          (screen.material as THREE.MeshBasicMaterial).map = texture;
-        }
+        // Rendering decides which image belongs to the current boot phase.
+        // Late texture loads must not jump past the CRT animation.
         requestRender();
       },
       undefined,
@@ -379,57 +430,282 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     );
     return cart;
   });
-  const screenFallback = (screen.material as THREE.MeshBasicMaterial).map;
   const consolePosition = new THREE.Vector3(1.12, 0.98, 1.13);
-  function updateScreen() {
-    const material = screen.material as THREE.MeshBasicMaterial;
-    material.map = coverTextures[selected] ?? screenFallback;
-    material.needsUpdate = true;
-  }
-  let transitionStart = 0;
-  let fromPositions = carts.map((c) => c.position.clone());
-  let fromRotations = carts.map((c) => c.rotation.x);
-  let oldSelected = -1;
+  type Pose = { position: THREE.Vector3; pitch: number; yaw: number };
+  type Keyframe = { at: number; pose: Pose };
+  type Transition = {
+    startedAt: number;
+    tracks: Keyframe[][];
+    insertAt: number;
+    endAt: number;
+    brightness: number;
+    coverOpacity: number;
+    phosphorOpacity: number;
+    ejectCueAt: number | null;
+    fired: Set<ArcadeCue>;
+  };
+  let motion: Transition | null = null;
+  const smooth = (value: number) => {
+    const t = THREE.MathUtils.clamp(value, 0, 1);
+    return t * t * (3 - 2 * t);
+  };
 
+  function pose(position: THREE.Vector3, pitch = 0, yaw = 0): Pose {
+    return { position: position.clone(), pitch, yaw };
+  }
+  function currentPose(index: number): Pose {
+    return pose(
+      carts[index].position,
+      carts[index].rotation.x,
+      carts[index].rotation.y,
+    );
+  }
+  function homePose(index: number): Pose {
+    return pose(homes[index], angles[index], 0);
+  }
+  function atHeight(position: THREE.Vector3, height: number): THREE.Vector3 {
+    return new THREE.Vector3(position.x, height, position.z);
+  }
+  function applyPose(index: number, target: Pose) {
+    carts[index].position.copy(target.position);
+    carts[index].rotation.x = target.pitch;
+    carts[index].rotation.y = target.yaw;
+  }
+  function applyTrack(index: number, track: Keyframe[], elapsed: number) {
+    if (!track.length) return;
+    if (elapsed <= track[0].at) {
+      applyPose(index, track[0].pose);
+      return;
+    }
+    for (let k = 1; k < track.length; k++) {
+      const from = track[k - 1],
+        to = track[k];
+      if (elapsed > to.at) continue;
+      const eased = smooth((elapsed - from.at) / (to.at - from.at));
+      carts[index].position.lerpVectors(
+        from.pose.position,
+        to.pose.position,
+        eased,
+      );
+      carts[index].rotation.x = THREE.MathUtils.lerp(
+        from.pose.pitch,
+        to.pose.pitch,
+        eased,
+      );
+      carts[index].rotation.y = THREE.MathUtils.lerp(
+        from.pose.yaw,
+        to.pose.yaw,
+        eased,
+      );
+      return;
+    }
+    applyPose(index, track[track.length - 1].pose);
+  }
+  function setTexture(
+    material: THREE.MeshBasicMaterial,
+    texture: THREE.Texture | null,
+  ) {
+    if (material.map !== texture) {
+      material.map = texture;
+      material.needsUpdate = true;
+    }
+  }
+  function showSelectedScreen() {
+    setTexture(screenMaterial, coverTextures[selected] ?? bootTexture);
+    screenMaterial.color.setScalar(1);
+    coverFade.visible = false;
+    coverFadeMaterial.opacity = 0;
+    phosphor.visible = false;
+    phosphorMaterial.opacity = 0;
+  }
+  function finishMotion() {
+    for (let i = 0; i < carts.length; i++)
+      applyPose(i, i === selected ? pose(consolePosition) : homePose(i));
+    showSelectedScreen();
+    screenPowered = true;
+    motion = null;
+  }
+  function renderScreen(transition: Transition, elapsed: number) {
+    if (elapsed < 160) {
+      // Start at the screen actually on display, including an interrupted boot.
+      const darkness = 1 - smooth(elapsed / 160);
+      screenMaterial.color.setScalar(transition.brightness * darkness);
+      coverFadeMaterial.opacity = transition.coverOpacity * darkness;
+      phosphorMaterial.opacity = transition.phosphorOpacity * darkness;
+      coverFade.visible = coverFadeMaterial.opacity > 0;
+      phosphor.visible = phosphorMaterial.opacity > 0;
+      return;
+    }
+
+    const boot = elapsed - transition.insertAt;
+    if (boot < 0) {
+      screenMaterial.color.setScalar(0);
+      coverFade.visible = false;
+      coverFadeMaterial.opacity = 0;
+      phosphor.visible = false;
+      phosphorMaterial.opacity = 0;
+      return;
+    }
+
+    // After the connector is seated, gently sweep a single horizontal line into
+    // the HAY / 16 splash. It fades away as the logo becomes readable.
+    setTexture(screenMaterial, bootTexture);
+    screenMaterial.color.setScalar(smooth((boot - 75) / 155) * 0.88);
+    phosphor.scale.x = 0.06 + 0.94 * smooth(boot / 145);
+    phosphorMaterial.opacity =
+      0.52 * smooth(boot / 85) * (1 - smooth((boot - 100) / 125));
+    phosphor.visible = phosphorMaterial.opacity > 0.005;
+
+    // A single cross-fade, not another white flash or a black-screen blink.
+    setTexture(coverFadeMaterial, coverTextures[selected] ?? bootTexture);
+    coverFadeMaterial.opacity = smooth((boot - 260) / 190);
+    coverFade.visible = coverFadeMaterial.opacity > 0;
+  }
+  function emitCue(cue: ArcadeCue) {
+    if (active && !document.hidden && !disposed) {
+      try {
+        options.onCue?.(cue);
+      } catch {
+        // Optional audio must never break the visual or keyboard interaction.
+      }
+    }
+  }
+  function advanceCues(transition: Transition, elapsed: number) {
+    function cue(name: ArcadeCue, at: number) {
+      if (elapsed < at || transition.fired.has(name)) return;
+      transition.fired.add(name);
+      // Do not play a backlog after a slow frame or a suspended tab.
+      if (elapsed - at < 200) emitCue(name);
+    }
+    if (screenPowered && elapsed < transition.insertAt) {
+      cue('tv-off', 0);
+      screenPowered = false;
+    }
+    if (transition.ejectCueAt !== null) cue('eject', transition.ejectCueAt);
+    cue('insert', transition.insertAt);
+    if (elapsed >= transition.insertAt + 75) {
+      cue('tv-on', transition.insertAt + 75);
+      screenPowered = true;
+    }
+  }
   function select(index: number) {
-    if (index < 0 || index >= carts.length || index === selected) return;
-    oldSelected = selected;
+    if (index < 0 || index >= carts.length) return;
+    if (!active || document.hidden) {
+      // Preserve the latest desired cartridge while the scene is out of view.
+      // A catalog selection should animate only when the visitor sees it.
+      pendingSelection = index === selected ? null : index;
+      return;
+    }
+    pendingSelection = null;
+    if (index === selected) return;
+    const previous = selected;
     selected = index;
-    fromPositions = carts.map((c) => c.position.clone());
-    fromRotations = carts.map((c) => c.rotation.x);
-    transitionStart = performance.now();
-    updateScreen();
+    if (options.reducedMotion) {
+      finishMotion();
+      emitCue('insert');
+      emitCue('tv-on');
+      requestRender();
+      return;
+    }
+    // Snapshot the actual pose of each piece. New selections can interrupt any
+    // point of the motion without teleporting the ejected or travelling pieces.
+    const initial = carts.map((_, i) => currentPose(i));
+    const tracks: Keyframe[][] = carts.map(() => []);
+    const displaced = carts
+      .map((_, i) => i)
+      .filter(
+        (i) =>
+          i !== selected &&
+          (initial[i].position.distanceToSquared(homes[i]) > 0.000001 ||
+            Math.abs(initial[i].pitch - angles[i]) > 0.001 ||
+            Math.abs(initial[i].yaw) > 0.001),
+      )
+      .sort(
+        (first, second) =>
+          Number(second === previous) - Number(first === previous),
+      );
+
+    let clearedAt = 0;
+    let ejectCueAt: number | null = null;
+    for (let n = 0; n < displaced.length; n++) {
+      const i = displaced[n],
+        start = initial[i],
+        home = homePose(i);
+      const delay = n * 80;
+      if (
+        ejectCueAt === null &&
+        Math.abs(start.position.x - consolePosition.x) < 0.12 &&
+        Math.abs(start.position.z - consolePosition.z) < 0.12 &&
+        start.position.y < consolePosition.y + 0.25
+      )
+        ejectCueAt = delay + 110;
+      const clearance = Math.max(2.2 + Math.min(n, 2) * 0.1, start.position.y);
+      tracks[i] = [
+        { at: delay, pose: start },
+        {
+          at: delay + 145,
+          pose: pose(atHeight(start.position, clearance), 0, -0.06),
+        },
+        {
+          at: delay + 420,
+          pose: pose(atHeight(home.position, clearance), -0.08, 0),
+        },
+        { at: delay + 570, pose: home },
+      ];
+      clearedAt = Math.max(clearedAt, delay + 570);
+    }
+
+    const start = initial[selected];
+    const clearance = Math.max(2.2, start.position.y);
+    const depart = clearedAt + 25;
+    const aligned = atHeight(consolePosition, 1.56);
+    const insertAt = depart + 700;
+    tracks[selected] = [
+      { at: depart, pose: start },
+      {
+        at: depart + 145,
+        pose: pose(atHeight(start.position, clearance), -0.05, 0.06),
+      },
+      {
+        at: depart + 460,
+        pose: pose(atHeight(consolePosition, clearance), 0, 0),
+      },
+      { at: depart + 545, pose: pose(aligned, 0, 0) },
+      { at: insertAt, pose: pose(consolePosition, 0, 0) },
+    ];
+    motion = {
+      startedAt: performance.now(),
+      tracks,
+      insertAt,
+      endAt: insertAt + 450,
+      brightness: screenMaterial.color.r,
+      coverOpacity: coverFadeMaterial.opacity,
+      phosphorOpacity: phosphorMaterial.opacity,
+      ejectCueAt,
+      fired: new Set<ArcadeCue>(),
+    };
     requestRender();
   }
-  carts[selected].position.copy(consolePosition);
-  carts[selected].rotation.x = 0;
-  updateScreen();
+  finishMotion();
 
   function render(now: number) {
     raf = 0;
     if (disposed || !active || document.hidden) return;
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
-    const time = options.reducedMotion
-      ? 1
-      : Math.min(1, (now - transitionStart) / 740);
-    const eased = 1 - Math.pow(1 - time, 3);
-    for (let i = 0; i < carts.length; i++) {
-      const goal = i === selected ? consolePosition : homes[i];
-      if (time < 1) {
-        carts[i].position.lerpVectors(fromPositions[i], goal, eased);
-        if (i === selected || i === oldSelected)
-          carts[i].position.y += Math.sin(time * Math.PI) * 0.85;
-        carts[i].rotation.x = THREE.MathUtils.lerp(
-          fromRotations[i],
-          i === selected ? 0 : angles[i],
-          eased,
-        );
-      } else {
-        carts[i].position.copy(goal);
-        carts[i].rotation.x = i === selected ? 0 : angles[i];
+    if (motion) {
+      const elapsed = now - motion.startedAt;
+      advanceCues(motion, elapsed);
+      if (elapsed >= motion.endAt) finishMotion();
+      else {
+        for (let i = 0; i < carts.length; i++)
+          applyTrack(i, motion.tracks[i], elapsed);
+        renderScreen(motion, elapsed);
       }
-    }
+    } else showSelectedScreen();
+    tvLed.color.setHex(screenPowered ? 0xa6d191 : 0x604039);
+    tvLed.emissive.setHex(screenPowered ? 0x6ba262 : 0x32140b);
+    tvLed.emissiveIntensity = screenPowered ? 0.85 : 0.12;
     const fraction = options.reducedMotion ? 1 : 1 - Math.exp(-dt * 7);
     cameraX = THREE.MathUtils.lerp(cameraX, hoverX, fraction);
     cameraY = THREE.MathUtils.lerp(cameraY, hoverY, fraction);
@@ -441,7 +717,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     camera.lookAt(target);
     renderer.render(scene, camera);
     if (
-      time < 1 ||
+      motion !== null ||
       Math.abs(hoverX - cameraX) > 0.01 ||
       Math.abs(hoverY - cameraY) > 0.01
     )
@@ -498,21 +774,28 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   const intersection = new IntersectionObserver(
     ([entry]) => {
       active = entry.isIntersecting;
-      if (!active && raf) {
-        cancelAnimationFrame(raf);
+      if (!active) {
+        if (raf) cancelAnimationFrame(raf);
         raf = 0;
+        if (motion) finishMotion();
+      } else {
+        if (pendingSelection !== null && !document.hidden)
+          select(pendingSelection);
+        requestRender();
       }
-      if (active) requestRender();
     },
     { rootMargin: '120px' },
   );
   intersection.observe(host);
   function visibility() {
-    if (document.hidden && raf) {
-      cancelAnimationFrame(raf);
+    if (document.hidden) {
+      if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      if (motion) finishMotion();
+    } else {
+      if (pendingSelection !== null && active) select(pendingSelection);
+      requestRender();
     }
-    if (!document.hidden) requestRender();
   }
   document.addEventListener('visibilitychange', visibility);
   host.addEventListener('pointermove', move);
