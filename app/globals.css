@@ -8,7 +8,7 @@
 @import './styles/retro-fx.css';
 @import './styles/mission.css';
 @import './styles/adventure.css';
-@import './styles/cartridge.css';
+@import './styles/arcade.css';
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant light (&:is(.light *));

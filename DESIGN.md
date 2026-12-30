@@ -117,19 +117,28 @@ As três propostas abaixo se baseiam em paletas limitadas dos menus RPG retrô,
 com separação entre tons de interface e estados semânticos. A escolhida é
 **Forja de Latão**, por preservar o calor Brasa com acento menos saturado.
 
-| Papel | Forja de Latão (aplicada) | Cripta ametista (alternativa) | Manuscrito vinho (alternativa) |
-| --- | --- | --- | --- |
-| Fundo escuro | #141210 | #181622 | #1A1216 |
-| Superfície | #211D18 | #292436 | #351E26 |
-| Texto | #F5ECD8 | #F4E8D6 | #F8EAD5 |
-| Destaque | #E5B875 | #E7B56A | #E4BC78 |
-| Borda | #8B6948 | #8779A1 | #A36B75 |
-| Sucesso | #9BC5A0 | #9FC9AC | #A6C99C |
-| Estudo/informação | #B3BDDE | #B7C6E8 | #BCC4E3 |
-| Atenção/erro | #E59186 | #EF9E93 | #F2A39A |
+| Papel             | Forja de Latão (aplicada) | Cripta ametista (alternativa) | Manuscrito vinho (alternativa) |
+| ----------------- | ------------------------- | ----------------------------- | ------------------------------ |
+| Fundo escuro      | #141210                   | #181622                       | #1A1216                        |
+| Superfície        | #211D18                   | #292436                       | #351E26                        |
+| Texto             | #F5ECD8                   | #F4E8D6                       | #F8EAD5                        |
+| Destaque          | #E5B875                   | #E7B56A                       | #E4BC78                        |
+| Borda             | #8B6948                   | #8779A1                       | #A36B75                        |
+| Sucesso           | #9BC5A0                   | #9FC9AC                       | #A6C99C                        |
+| Estudo/informação | #B3BDDE                   | #B7C6E8                       | #BCC4E3                        |
+| Atenção/erro      | #E59186                   | #EF9E93                       | #F2A39A                        |
 
 A alternativa clara aplicada é pergaminho #EBDDCA, superfície #FFF3DD, tinta
 #33251F, cobre #7A421F e borda #8A6745. O destaque escolhido fica na ficha: couro
 #2C211F e placa #432B25 escuros, couro claro #F6E4C8 com placa #65392F; molduras
 em latão #C6A16B / bronze #95652F. Sem brilho ou fundos texturizados. Os estados
 continuam acompanhados de texto, não de cor isolada.
+
+## HAY / 16 — acervo de cartuchos (branch experimental)
+
+Direção editorial de um acervo de videogames antigos: texto forte e legível, uma bancada de madeira com CRT e console modelados em geometria própria, cartuchos com capas distintas, luz quente à frente e fria ao fundo. Paleta escura: #161613, #201f1b, #eee6d5, #e89b65; clara: #f3eee3, #2e2a24, #8f432a. Tipografia Geist, Geist Mono e Georgia na descrição. Sem fundo de grade decorativo, sem excesso de caixas ou brilho neon.
+
+- A coleção e o catálogo tradicional coexistem: selecionar qualquer cartucho, clicar na cena 3D ou usar as setas troca a ficha imediatamente e move o cartucho para a entrada do console. Em telas pequenas, selecionar uma capa leva à ficha, com caminho de volta.
+- Seis capas otimizadas em WebP 720×480; fontes e créditos em public/media/cartuchos/README.md.
+- Three.js é carregado por importação dinâmica ao entrar na área visível. Apenas uma cena, sem loop permanente: atualiza com interação, animação, redimensionamento ou chegada de textura; interrompe fora da viewport e quando a aba fica oculta. Fallback CSS com a capa selecionada mantém todas as informações e ações mesmo sem WebGL; respeita prefers-reduced-motion.
+- Navegação por teclado e toque através de botões sem depender do canvas, idioma PT/EN, tema claro/escuro, catálogo estático e links existentes. As páginas de projeto mantêm as rotas e conteúdo com a mesma direção editorial.

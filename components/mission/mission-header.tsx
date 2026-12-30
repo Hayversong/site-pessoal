@@ -15,7 +15,7 @@ export function MissionHeader() {
             {t('Home', 'Início')}
           </a>
           <a href="/#projetos" className="pause-link rpg-cursor">
-            {t('Missions', 'Missões')}
+            {t('Catalog', 'Catálogo')}
           </a>
           <span aria-hidden="true" className="pause-divider" />
           <LanguageToggle />
