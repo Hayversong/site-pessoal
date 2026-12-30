@@ -1,6 +1,7 @@
 'use client';
 
 import { LanguageToggle, useTranslation } from '@/components/language';
+import { CartridgeRoom } from '@/components/portfolio/cartridge-room';
 import { DungeonSequence } from '@/components/portfolio/dungeon-sequence';
 import { CopyEmailButton } from '@/components/portfolio/copy-email-button';
 import { ThemeToggle } from '@/components/portfolio/theme-toggle';
@@ -129,6 +130,7 @@ export default function Home() {
             className="adventure-nav"
             aria-label={t('Main navigation', 'Navegação principal')}
           >
+            <a href="#cartuchos">{t('Cartridges', 'Cartuchos')}</a>
             <a href="#projetos">{t('Projects', 'Projetos')}</a>
             <a href="#pesquisa">{t('Research', 'Pesquisa')}</a>
             <a href="#competencias">{t('Skills', 'Competências')}</a>
@@ -182,7 +184,7 @@ export default function Home() {
                     )}
                   </p>
                   <div className="adventure-actions">
-                    <a className="pixel-btn" href="#projetos">
+                    <a className="pixel-btn" href="#cartuchos">
                       <span aria-hidden="true">▶</span>
                       {t('Explore projects', 'Explorar projetos')}
                     </a>
@@ -220,6 +222,8 @@ export default function Home() {
             </section>
             <DungeonSequence />
           </div>
+
+          <CartridgeRoom projects={projects} />
 
           <section
             id="projetos"
