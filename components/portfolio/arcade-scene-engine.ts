@@ -22,6 +22,9 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  // Light and static geometry do not change when the camera moves.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -52,7 +55,9 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   scene.add(fill);
 
   const materials: THREE.Material[] = [];
-  const geometries: THREE.BufferGeometry[] = [];
+  const geometries = new Set<THREE.BufferGeometry>();
+  const roundedBoxes = new Map<string, THREE.BufferGeometry>();
+  const standardMaterials = new Map<string, THREE.MeshStandardMaterial>();
   const textures: THREE.Texture[] = [];
   let disposed = false;
   let raf = 0;
@@ -69,8 +74,12 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   const pointer = new THREE.Vector2();
   const selectable: THREE.Object3D[] = [];
   const mat = (color: number, roughness = 0.68, metalness = 0) => {
+    const id = `${color}/${roughness}/${metalness}`;
+    const cached = standardMaterials.get(id);
+    if (cached) return cached;
     const m = new THREE.MeshStandardMaterial({ color, roughness, metalness });
     materials.push(m);
+    standardMaterials.set(id, m);
     return m;
   };
   const shell = mat(0xb5ad9b, 0.76),
@@ -98,7 +107,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     y: number,
     z: number,
   ) {
-    geometries.push(geometry);
+    geometries.add(geometry);
     const m = new THREE.Mesh(geometry, material);
     m.position.set(x, y, z);
     m.castShadow = true;
@@ -117,14 +126,52 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     z: number,
     r = 0.04,
   ) {
-    return mesh(
-      parent,
-      new RoundedBoxGeometry(w, h, d, 2, r),
-      material,
-      x,
-      y,
-      z,
-    );
+    const id = `${w}/${h}/${d}/${r}`;
+    let geometry = roundedBoxes.get(id);
+    if (!geometry) {
+      geometry = new RoundedBoxGeometry(w, h, d, 2, r);
+      roundedBoxes.set(id, geometry);
+    }
+    return mesh(parent, geometry, material, x, y, z);
+  }
+  // Batch repeated rigid pieces within their existing parent. Their transforms,
+  // materials, shadow flags and animation inheritance remain unchanged.
+  const instances: THREE.InstancedMesh[] = [];
+  function batchRepeatedBoxes(parent: THREE.Object3D) {
+    const batches = new Map<string, THREE.Mesh[]>();
+    for (const child of parent.children) {
+      if (
+        !(child instanceof THREE.Mesh) ||
+        Array.isArray(child.material) ||
+        !(child.geometry instanceof RoundedBoxGeometry)
+      )
+        continue;
+      const key = `${child.geometry.uuid}/${child.material.uuid}/${child.castShadow}/${child.receiveShadow}`;
+      const batch = batches.get(key);
+      if (batch) batch.push(child);
+      else batches.set(key, [child]);
+    }
+    for (const batch of batches.values()) {
+      if (batch.length < 2) continue;
+      const first = batch[0];
+      const instance = new THREE.InstancedMesh(
+        first.geometry,
+        first.material,
+        batch.length,
+      );
+      instance.castShadow = first.castShadow;
+      instance.receiveShadow = first.receiveShadow;
+      for (let i = 0; i < batch.length; i++) {
+        batch[i].updateMatrix();
+        instance.setMatrixAt(i, batch[i].matrix);
+        parent.remove(batch[i]);
+      }
+      instance.instanceMatrix.needsUpdate = true;
+      instance.computeBoundingBox();
+      instance.computeBoundingSphere();
+      instances.push(instance);
+      parent.add(instance);
+    }
   }
   function panel(
     parent: THREE.Object3D,
@@ -409,6 +456,8 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     0.4,
     1.44,
   );
+  for (const parent of [scene, tv, consoleBody, pad])
+    batchRepeatedBoxes(parent);
   const loader = new THREE.TextureLoader();
   const coverTextures: (THREE.Texture | null)[] = Array(
     options.entries.length,
@@ -444,6 +493,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     frontMaterials.push(label.material as THREE.MeshBasicMaterial);
     for (let k = 0; k < 7; k++)
       box(cart, 0.035, 0.035, 0.02, trim, -0.3 + k * 0.1, -0.335, 0.145, 0.004);
+    batchRepeatedBoxes(cart);
     for (const child of cart.children) {
       child.userData.projectIndex = i;
       selectable.push(child);
@@ -565,6 +615,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     phosphorMaterial.opacity = 0;
   }
   function finishMotion() {
+    renderer.shadowMap.needsUpdate = true;
     for (let i = 0; i < carts.length; i++)
       applyPose(i, i === selected ? pose(consolePosition) : homePose(i));
     showSelectedScreen();
@@ -740,6 +791,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
     if (motion) {
+      renderer.shadowMap.needsUpdate = true;
       const elapsed = now - motion.startedAt;
       advanceCues(motion, elapsed);
       if (elapsed >= motion.endAt) finishMotion();
@@ -860,6 +912,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
       host.removeEventListener('pointermove', move);
       host.removeEventListener('pointerleave', leave);
       host.removeEventListener('click', click);
+      instances.forEach((instance) => instance.dispose());
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());

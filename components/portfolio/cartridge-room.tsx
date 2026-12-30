@@ -77,6 +77,7 @@ export function CartridgeRoom({
 
       <section
         id="cartuchos"
+        tabIndex={-1}
         className="game-selection"
         aria-labelledby="collection-title"
       >
@@ -116,8 +117,8 @@ export function CartridgeRoom({
             <div className="game-machine-instruction">
               <span>
                 {t(
-                  'Choose a cartridge to start its project, in the scene or on the shelf.',
-                  'Escolha um cartucho para iniciar o projeto, na cena ou na estante.',
+                  'Choose a cartridge from the shelf below, or in the 3D scene when available.',
+                  'Escolha um cartucho na estante abaixo ou na cena 3D, quando disponível.',
                 )}
               </span>
               <span>16-BIT / 01</span>

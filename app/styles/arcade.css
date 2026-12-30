@@ -142,36 +142,13 @@ html.light {
 .arcade-main section[id] {
   scroll-margin-top: 100px;
 }
-.arcade-hero {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
-  min-height: min(730px, calc(100svh - 70px));
-  gap: clamp(16px, 2vw, 40px);
-  padding-block: 40px 52px;
-  position: relative;
-}
-.arcade-intro {
-  position: relative;
-  z-index: 2;
-}
-.arcade-serial,
 .arcade-eyebrow,
-.arcade-scene-tag,
-.arcade-shelf-nav,
-.arcade-current-label,
 .arcade-catalog-meta {
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.055em;
   line-height: 1.6;
   color: var(--arc-muted);
-}
-.arcade-serial {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 20px;
 }
 .arcade-led {
   display: inline-block;
@@ -181,61 +158,6 @@ html.light {
   border-radius: 50%;
   background: var(--arc-accent);
 }
-.arcade-intro h1 {
-  font-size: clamp(3.1rem, 6.6vw, 7.5rem);
-  font-weight: 750;
-  line-height: 0.94;
-  letter-spacing: -0.078em;
-  margin-bottom: 23px;
-}
-.arcade-intro h1 span {
-  color: var(--arc-accent);
-}
-.arcade-role {
-  font-size: clamp(1.15rem, 2vw, 1.65rem);
-  font-weight: 630;
-  line-height: 1.28;
-  margin-bottom: 12px;
-}
-.arcade-intro-copy {
-  color: var(--arc-text);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
-  line-height: 1.55;
-  max-width: 43ch;
-}
-.arcade-location {
-  color: var(--arc-muted);
-  font-size: 12px;
-  line-height: 1.6;
-  margin-top: 18px;
-  font-family: var(--font-geist-mono), monospace;
-}
-.arcade-hero-metric {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  border-block: 1px solid var(--arc-rule);
-  padding: 18px 0;
-  margin: 22px 0;
-  max-width: 440px;
-}
-.arcade-hero-metric strong {
-  color: var(--arc-accent);
-  font-size: clamp(2.5rem, 4vw, 3.8rem);
-  letter-spacing: -0.08em;
-  line-height: 1;
-}
-.arcade-hero-metric strong span {
-  font-size: 0.7em;
-}
-.arcade-hero-metric p {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--arc-text);
-  max-width: 34ch;
-}
-.arcade-hero-actions,
 .arcade-project-actions,
 .arcade-link-group {
   display: flex;
@@ -273,22 +195,6 @@ html.light {
   text-underline-offset: 4px;
   font-size: 14px;
   font-weight: 550;
-}
-.arcade-object {
-  min-width: 0;
-  align-self: center;
-  position: relative;
-}
-.arcade-scene-tag {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding-inline: 12px;
-}
-.arcade-scene-tag span:first-child {
-  font-weight: 800;
-  color: var(--arc-text);
-  letter-spacing: 0.12em;
 }
 .arcade-scene-frame {
   width: 100%;
@@ -353,26 +259,6 @@ html.light {
   box-shadow: 4px 8px 15px var(--arc-shadow);
   transform: rotateY(-8deg);
 }
-.arcade-scene-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid var(--arc-rule);
-  padding: 5px 12px 0;
-}
-.arcade-scene-caption p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  color: var(--arc-muted);
-  font-size: 13px;
-}
-.arcade-scene-caption strong {
-  color: var(--arc-text);
-}
-.arcade-collection,
 .arcade-editorial {
   padding-block: 60px 76px;
   border-top: 1px solid var(--arc-rule);
@@ -399,121 +285,6 @@ html.light {
   line-height: 1.65;
   color: var(--arc-muted);
 }
-.arcade-collection-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-}
-.arcade-shelf-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-.arcade-shelf-nav > div {
-  display: flex;
-  gap: 8px;
-}
-.arcade-shelf-nav button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--arc-rule);
-  border-radius: 50%;
-  cursor: pointer;
-}
-.arcade-shelf-nav button:hover {
-  border-color: var(--arc-accent);
-  background: var(--arc-panel);
-}
-.arcade-covers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px 12px;
-  border: 0;
-  min-width: 0;
-  padding: 0;
-  perspective: 900px;
-}
-.arcade-cart {
-  display: grid;
-  min-width: 0;
-  gap: 8px;
-  align-content: start;
-  justify-items: stretch;
-  padding: 8px;
-  cursor: pointer;
-  text-align: left;
-}
-.arcade-cart-physical {
-  display: block;
-  position: relative;
-  padding: 9px 9px 14px;
-  background: linear-gradient(135deg, #c9c1ae, #8c8271);
-  border: 1px solid #e1d5ba;
-  border-radius: 8px 8px 3px 3px;
-  box-shadow:
-    4px 5px 0 #635a4a,
-    7px 10px 14px var(--arc-shadow);
-  transform: rotateY(-6deg) rotateX(4deg);
-  transition:
-    transform 250ms ease,
-    box-shadow 250ms ease;
-}
-.arcade-cart-physical img {
-  display: block;
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  width: 100%;
-  border-radius: 2px;
-}
-.arcade-cart-ribs {
-  height: 4px;
-  position: absolute;
-  bottom: 5px;
-  inset-inline: 16%;
-  background: repeating-linear-gradient(90deg, #5c564b 0 3px, #a59a86 3px 6px);
-}
-.arcade-cart[aria-pressed='true'] .arcade-cart-physical {
-  outline: 2px solid var(--arc-accent);
-  outline-offset: 4px;
-  transform: translateY(-4px) rotateY(-10deg) rotateX(7deg);
-}
-@media (hover: hover) {
-  .arcade-cart:hover .arcade-cart-physical {
-    transform: translateY(-7px) rotateY(-10deg) rotateX(7deg);
-  }
-}
-.arcade-cart-name {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  margin-top: 4px;
-}
-.arcade-cart[aria-pressed='true'] .arcade-cart-name {
-  color: var(--arc-accent);
-}
-.arcade-current {
-  border-left: 1px solid var(--arc-rule);
-  padding-left: clamp(20px, 3vw, 44px);
-  min-width: 0;
-}
-.arcade-current-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-.arcade-current-cover {
-  display: block;
-  width: min(100%, 340px);
-  height: auto;
-  border-radius: 3px;
-  box-shadow: 0 7px 20px var(--arc-shadow);
-  animation: cover-appear 0.28s ease both;
-}
 @keyframes cover-appear {
   from {
     opacity: 0.55;
@@ -524,7 +295,6 @@ html.light {
     transform: none;
   }
 }
-.arcade-current h3,
 .arcade-catalog-row h3,
 .arcade-experience h3,
 .arcade-research-copy h3 {
@@ -534,7 +304,6 @@ html.light {
   line-height: 1.15;
   margin: 17px 0 10px;
 }
-.arcade-current > p,
 .arcade-catalog-row p,
 .arcade-experience article > p:not(.arcade-eyebrow):not(.arcade-result),
 .arcade-research-copy p:not(.arcade-eyebrow) {
@@ -587,9 +356,6 @@ html.light {
 .arcade-contact-links svg {
   width: 16px;
   height: 16px;
-}
-.arcade-catalog-jump {
-  margin-top: 20px;
 }
 .arcade-experience-grid {
   display: grid;
@@ -946,47 +712,20 @@ html.light {
   .arcade-main section[id] {
     scroll-margin-top: 120px;
   }
-  .arcade-hero {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding-block: 34px 42px;
-    min-height: 0;
-  }
-  .arcade-intro h1 {
-    font-size: clamp(3rem, 11vw, 5rem);
-  }
   .arcade-scene-frame {
     aspect-ratio: 1.22;
   }
-  .arcade-scene-caption {
-    flex-wrap: wrap;
-    gap: 0;
-  }
-  .arcade-collection,
   .arcade-editorial {
     padding-block: 42px 50px;
   }
   .arcade-section-heading {
     margin-bottom: 24px;
   }
-  .arcade-collection-grid,
   .arcade-experience-grid,
   .arcade-skills,
   .arcade-research {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-  }
-  .arcade-covers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 9px;
-  }
-  .arcade-current {
-    border-left: 0;
-    border-top: 1px solid var(--arc-rule);
-    padding: 22px 0 0;
-  }
-  .arcade-current-cover {
-    width: min(100%, 360px);
   }
   .arcade-catalog-row {
     grid-template-columns: minmax(100px, 0.45fr) minmax(0, 1fr);
@@ -1019,15 +758,6 @@ html.light {
   .arcade-section-heading h2 {
     font-size: 2.1rem;
   }
-  .arcade-hero-actions {
-    gap: 8px 12px;
-  }
-  .arcade-cart {
-    padding: 6px;
-  }
-  .arcade-cart-physical {
-    padding: 6px 6px 11px;
-  }
   .arcade-skills dl {
     grid-template-columns: 1fr;
   }
@@ -1046,76 +776,6 @@ html.light {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
-  }
-}
-.arcade-scene-description {
-  color: var(--arc-muted);
-  font-size: 13px;
-  line-height: 1.5;
-  padding: 0 12px 8px;
-  max-width: 85ch;
-}
-.arcade-scene-description a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  color: var(--arc-text);
-  display: inline-block;
-  min-height: 24px;
-}
-.arcade-current {
-  scroll-margin-top: 120px;
-}
-.arcade-mobile-return {
-  display: none;
-}
-@media (max-width: 760px) {
-  .arcade-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 13px;
-  }
-  .arcade-hero .arcade-intro {
-    display: contents;
-  }
-  .arcade-serial {
-    order: 0;
-    margin-bottom: 0;
-  }
-  .arcade-intro h1,
-  .arcade-hero h1 {
-    order: 1;
-    margin-bottom: 1px;
-  }
-  .arcade-role {
-    order: 2;
-    margin-bottom: 0;
-  }
-  .arcade-intro-copy {
-    order: 3;
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .arcade-location {
-    order: 4;
-    margin-top: 0;
-  }
-  .arcade-object {
-    order: 6;
-    width: 100%;
-    margin-block: 6px 0;
-  }
-  .arcade-hero-metric {
-    order: 7;
-    margin: 8px 0 0;
-  }
-  .arcade-hero-actions {
-    order: 5;
-    margin-top: 4px;
-  }
-  .arcade-mobile-return {
-    display: inline-flex;
-    margin-top: 8px;
   }
 }
 @media (min-width: 850px) {
@@ -1138,11 +798,4 @@ html.light {
     align-self: center;
     margin: 0;
   }
-}
-
-.arcade-scene-hint {
-  font-size: 12px;
-  color: var(--arc-muted);
-  text-align: center;
-  margin: -12px 0 8px;
 }

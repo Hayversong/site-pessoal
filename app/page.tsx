@@ -137,9 +137,9 @@ export default function Home() {
     if (returnToConsole) url.hash = 'cartuchos';
     window.history.replaceState(window.history.state, '', url);
     if (returnToConsole) {
-      document
-        .getElementById('cartuchos')
-        ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const console = document.getElementById('cartuchos');
+      console?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      console?.focus({ preventScroll: true });
     }
   }
   function loadProject(id: string) {
