@@ -576,3 +576,17 @@
     max-width: 130px;
   }
 }
+@media (max-width: 380px) {
+  .cart-body {
+    aspect-ratio: 1.1;
+  }
+  .cart-button .cart-label {
+    font-size: 10px;
+  }
+  .cart-button .cart-label-mark {
+    font-size: 16px;
+  }
+  .cart-button .cart-label small {
+    display: none;
+  }
+}
