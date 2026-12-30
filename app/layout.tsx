@@ -27,11 +27,7 @@ const silkscreen = Silkscreen({
   preload: false,
 });
 
-const siteUrl =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://hayversong.vercel.app');
+const siteUrl = process.env.SITE_URL ?? 'https://hayverson.me';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

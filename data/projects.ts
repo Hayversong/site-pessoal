@@ -118,7 +118,7 @@ function buildProjects(t: Translate): Project[] {
       ),
       status: 'No ar',
       repository: 'https://github.com/Hayversong/site-pessoal',
-      demoUrl: 'https://hayversong.vercel.app',
+      demoUrl: 'https://hayverson.me',
       technologies: ['React', 'TypeScript', 'Tailwind CSS'],
       highlights: [
         t(
