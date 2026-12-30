@@ -434,6 +434,9 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     requestRender();
   }
   function move(event: PointerEvent) {
+    if (event.pointerType !== 'touch')
+      host.style.cursor =
+        typeof hitTest(event) === 'number' ? 'pointer' : 'default';
     if (options.reducedMotion || event.pointerType === 'touch') return;
     const rect = host.getBoundingClientRect();
     hoverX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -441,19 +444,23 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     requestRender();
   }
   function leave() {
+    host.style.cursor = 'default';
     hoverX = 0;
     hoverY = 0;
     requestRender();
   }
-  function click(event: MouseEvent) {
+  function hitTest(event: MouseEvent) {
     const rect = host.getBoundingClientRect();
     pointer.set(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
       (-(event.clientY - rect.top) / rect.height) * 2 + 1,
     );
     raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObjects(selectable, false)[0]?.object
-      .userData.projectIndex;
+    return raycaster.intersectObjects(selectable, false)[0]?.object.userData
+      .projectIndex;
+  }
+  function click(event: MouseEvent) {
+    const hit = hitTest(event);
     if (typeof hit === 'number') options.onSelect(hit);
   }
   const observer = new ResizeObserver(resize);

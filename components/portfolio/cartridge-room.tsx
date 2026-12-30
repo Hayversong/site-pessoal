@@ -104,6 +104,12 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
             selected={selected}
             onSelect={choose}
           />
+          <p className="arcade-scene-hint">
+            {t(
+              'Choose a cartridge on the shelf.',
+              'Escolha um cartucho na estante.',
+            )}
+          </p>
           <div className="arcade-scene-caption" aria-live="polite">
             <p>
               <span className="arcade-led" />
