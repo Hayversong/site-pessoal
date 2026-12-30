@@ -309,7 +309,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
 
   // Original 16-bit gamepad: low-profile shell, raised D-pad and two tactile buttons.
   const pad = new THREE.Group();
-  pad.position.set(-2.15, 0.06, 1.69);
+  pad.position.set(-2.15, -0.035, 1.69);
   pad.rotation.y = -0.12;
   scene.add(pad);
   const padNavy = mat(0x273850, 0.62);
@@ -337,30 +337,76 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   box(pad, 0.13, 0.04, 0.05, black, -0.05, 0.23, 0.04, 0.012);
   box(pad, 0.13, 0.04, 0.05, black, 0.12, 0.23, 0.04, 0.012);
 
-  // Little wooden storage rack. Individual labels remain visible in perspective.
-  box(scene, 3.68, 0.23, 2.28, wood, -2.35, 0.12, 0.25, 0.075);
+  // Two solid shelves with individual recessed cartridge bays. Their surface
+  // heights correspond to the resting cartridge pose, not to visual guesses.
+  const rackWidth = 3.68;
+  const rackX = -2.35;
+  const restPitch = -0.13;
+  const frontHeight = 0.47;
+  const rearHeight = 0.96;
+  const shelfFinish = mat(0x635e69, 0.83);
+  const slotFinish = mat(0x302e39, 0.9);
+  box(scene, rackWidth, 0.23, 2.28, wood, rackX, 0.12, 0.25, 0.075);
+  // Both solid steps start on the base; no cartridge is suspended in space.
+  box(
+    scene,
+    3.42,
+    frontHeight - 0.235,
+    1.07,
+    shelfFinish,
+    rackX,
+    (frontHeight + 0.235) / 2,
+    0.77,
+    0.035,
+  );
+  box(
+    scene,
+    3.42,
+    rearHeight - 0.235,
+    1.14,
+    shelfFinish,
+    rackX,
+    (rearHeight + 0.235) / 2,
+    -0.3,
+    0.04,
+  );
   const rackBack = box(
     scene,
-    3.68,
-    0.68,
+    rackWidth,
+    1.06,
     0.17,
     wood,
-    -2.35,
-    0.47,
+    rackX,
+    0.65,
     -0.86,
     0.035,
   );
   rackBack.rotation.x = 0.04;
-  for (const x of [-4.12, -0.58])
+  for (const x of [-4.12, -0.58]) {
     box(scene, 0.16, 0.62, 2.28, wood, x, 0.43, 0.25, 0.04);
-  box(scene, 3.68, 0.2, 0.14, wood, -2.35, 0.35, 1.36, 0.035);
+    box(scene, 0.16, 0.4, 1.14, wood, x, 0.86, -0.3, 0.032);
+  }
+  // Shallow lips and separators anchor each cart to both visual shelf surfaces.
+  for (const row of [0, 1]) {
+    const height = row ? rearHeight : frontHeight;
+    const z = 0.92 - row * 1.09;
+    for (let col = 0; col < 3; col++) {
+      const x = -3.45 + col * 1.1;
+      box(scene, 1.05, 0.022, 0.36, slotFinish, x, height + 0.011, z, 0.012);
+      box(scene, 1.04, 0.04, 0.045, wood, x, height + 0.02, z + 0.19, 0.012);
+      box(scene, 1.04, 0.075, 0.045, wood, x, height + 0.038, z - 0.19, 0.012);
+    }
+    for (const x of [-2.9, -1.8])
+      box(scene, 0.045, 0.06, 0.36, wood, x, height + 0.03, z, 0.012);
+  }
+  box(scene, rackWidth, 0.22, 0.14, wood, rackX, 0.4, 1.36, 0.035);
   panel(
     scene,
     1.28,
     0.14,
-    textTexture('CARTRIDGE LIBRARY', 'HAY / 16', '#573a2b', '#e4c79d'),
-    -2.35,
-    0.36,
+    textTexture('CARTRIDGE LIBRARY', 'HAY / 16', '#39353d', '#e4c79d'),
+    rackX,
+    0.4,
     1.44,
   );
   const loader = new THREE.TextureLoader();
@@ -376,13 +422,13 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
       row = Math.floor(i / 3);
     const position = new THREE.Vector3(
       -3.45 + col * 1.1,
-      0.86 + row * 0.49,
+      (row ? rearHeight : frontHeight) + 0.39,
       0.92 - row * 1.09,
     );
     homes.push(position);
-    angles.push(-0.13);
+    angles.push(restPitch);
     cart.position.copy(position);
-    cart.rotation.x = -0.13;
+    cart.rotation.x = restPitch;
     cart.userData.projectIndex = i;
     box(cart, 1.04, 0.76, 0.26, shell, 0, 0, 0, 0.065);
     box(cart, 0.93, 0.65, 0.018, mat(entry.color, 0.85), 0, 0.02, 0.139, 0.023);

@@ -154,3 +154,11 @@ Paleta escura de RPGs 16 bits: fundo noite #111827; superfície #19243B; barra #
 O cartucho ativo é estado compartilhado entre a estante, cena, catálogo, atalho do cabeçalho e links de retorno das páginas de projeto. O parâmetro `cartucho` permite abrir um cartucho específico; o catálogo continua oferecendo links diretos de leitura.
 
 A troca tem fases ordenadas: escurecimento da TV, ejeção vertical, retorno ao suporte, retirada da nova fita, deslocamento e alinhamento sobre o slot, encaixe, boot HAY/16 e revelação da capa. A luz de energia da TV acompanha o estado. Interrupções retomam as poses reais. A animação não se repete em idle e escolhas fora da tela iniciam ao retornar à bancada; movimento reduzido é instantâneo. O som é opcional e começa desligado: Web Audio sintetiza eventos mecânicos e de energia curtos, sem música, downloads ou reprodução automática. A preferência persiste localmente.
+
+### Acento de cada cartucho e entrada em projeto
+
+Cada fita carrega um acento baseado em sua capa: ouro (DunGenLab), verde suave (Patchnotes), bronze (QuestBoard), cobre (portfólio), azul (GameShelf) e menta (Dungeon Meowster). A troca atualiza somente LED, contorno de seleção, faixa do console, pequenos rótulos e indicador da navegação em 240–300 ms. Texto, estrutura e fundo principal permanecem na paleta Midnight Cartridge. No tema claro, cada acento tem versão escura para contraste. As cores de texto de acento testadas mantêm pelo menos 5,0:1 no claro e 6,6:1 no escuro sobre a barra.
+
+A transição de blocos inspirada na entrada de uma batalha retorna somente na abertura/saída das páginas de projeto, com fechamento e revelação em tom azul-noturno. Ações de catálogo, seleção, rolagem normal e links externos não recebem o efeito. Preferência por movimento reduzido deixa a navegação imediata.
+
+A estante 3D usa duas plataformas sólidas com alturas de apoio 0,47 e 0,96, ranhuras individuais, bordas de retenção e painel traseiro. A posição de repouso das fitas deriva da altura da respectiva prateleira, preservando os pontos de partida e retorno da animação. Isso evita a aparência de peças flutuantes.

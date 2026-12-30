@@ -195,7 +195,7 @@ export default function Home() {
   }, [t]);
 
   return (
-    <div className="arcade-portfolio">
+    <div className="arcade-portfolio" data-cartridge={loadedProject.id}>
       <a className="arcade-skip" href="#conteudo">
         {t('Skip to content', 'Pular para o conteúdo')}
       </a>

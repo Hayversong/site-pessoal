@@ -113,8 +113,8 @@ export function popText(x: number, y: number, text: string) {
 // Transição de "entrada em batalha": blocos fecham a tela das bordas para o
 // centro, a ação acontece com a tela coberta e os blocos abrem de novo.
 let warping = false;
-const STEP_MS = 14;
-const CELL_MS = 200;
+const STEP_MS = 8;
+const CELL_MS = 160;
 const ARRIVAL_KEY = 'warp-arrival';
 
 function buildWarp(phase?: 'out') {

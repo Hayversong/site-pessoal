@@ -814,3 +814,134 @@ html.light {
   background: var(--arc-primary);
   border-color: var(--arc-primary);
 }
+
+/* A single restrained accent from each physical label follows the loaded game.
+   Background, main typography, primary actions and layout remain stable. */
+.arcade-portfolio,
+.arcade-mission {
+  --cart-tint: var(--arc-accent);
+}
+html.dark [data-cartridge='dungenlab'] {
+  --cart-tint: #e7bc72;
+}
+html.dark [data-cartridge='patchnotes'] {
+  --cart-tint: #c2dd8d;
+}
+html.dark [data-cartridge='questboard'] {
+  --cart-tint: #e9c18f;
+}
+html.dark [data-cartridge='portfolio'] {
+  --cart-tint: #f2aa78;
+}
+html.dark [data-cartridge='gameshelf-api'] {
+  --cart-tint: #a3c9f2;
+}
+html.dark [data-cartridge='dungeon-meowster'] {
+  --cart-tint: #a7d9b3;
+}
+html.light [data-cartridge='dungenlab'] {
+  --cart-tint: #765018;
+}
+html.light [data-cartridge='patchnotes'] {
+  --cart-tint: #385f2b;
+}
+html.light [data-cartridge='questboard'] {
+  --cart-tint: #78532c;
+}
+html.light [data-cartridge='portfolio'] {
+  --cart-tint: #874421;
+}
+html.light [data-cartridge='gameshelf-api'] {
+  --cart-tint: #30588f;
+}
+html.light [data-cartridge='dungeon-meowster'] {
+  --cart-tint: #32664b;
+}
+.arcade-portfolio .arcade-led,
+.arcade-mission .arcade-led {
+  background: var(--cart-tint);
+  transition: background-color 240ms ease;
+}
+.arcade-header nav a[aria-current='location'] {
+  color: var(--cart-tint);
+  transition: color 240ms ease;
+}
+.arcade-header nav a[aria-current='location']::after {
+  background: var(--cart-tint);
+  transition: background-color 240ms ease;
+}
+.console-shortcut {
+  border-color: color-mix(in srgb, var(--cart-tint), var(--arc-rule) 40%);
+  transition: border-color 240ms ease;
+}
+.game-deck-square {
+  border-color: var(--cart-tint);
+  transition: border-color 240ms ease;
+}
+.game-deck-bar {
+  background-color: color-mix(in srgb, var(--arc-panel2), var(--cart-tint) 5%);
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--game-deck-edge),
+    var(--cart-tint) 28%
+  );
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+.game-active-header,
+.game-active-status {
+  color: var(--cart-tint);
+  transition: color 240ms ease;
+}
+.game-active-art {
+  border-color: color-mix(in srgb, var(--cart-tint), var(--arc-rule) 30%);
+  transition: border-color 240ms ease;
+}
+.game-cartridge-shell {
+  transition:
+    transform 180ms ease,
+    outline-color 240ms ease;
+}
+.game-cartridge[aria-pressed='true'] .game-cartridge-shell {
+  outline-color: var(--cart-tint);
+}
+.game-cartridge[aria-pressed='true'] .game-cartridge-title,
+.catalog-loaded {
+  color: var(--cart-tint);
+  transition: color 240ms ease;
+}
+.arcade-mission .mission-hero .rpg-kicker {
+  color: var(--cart-tint);
+}
+.arcade-mission .mission-cover {
+  border: 1px solid var(--cart-tint);
+}
+
+/* Return of the RPG project-entry wipe, using the new dark slate surface. */
+.warp {
+  --warp-color: #101827;
+}
+.warp i {
+  animation-duration: 160ms;
+  animation-delay: calc(var(--d) * 8ms);
+}
+.warp[data-phase='out'] i {
+  animation-duration: 160ms;
+  animation-delay: calc((var(--max) - var(--d)) * 8ms);
+}
+html[data-warp='arriving'] body::before {
+  background: #101827;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-warp='arriving'] body::before,
+  .warp {
+    display: none !important;
+  }
+  .arcade-portfolio *,
+  .arcade-portfolio *::before,
+  .arcade-portfolio *::after,
+  .arcade-mission * {
+    transition: none !important;
+  }
+}

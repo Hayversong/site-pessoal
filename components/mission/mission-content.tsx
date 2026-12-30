@@ -39,7 +39,10 @@ export function MissionContent({
   const number = getProjectNumber(project);
 
   return (
-    <main className="arcade-mission relative isolate overflow-hidden">
+    <main
+      className="arcade-mission relative isolate overflow-hidden"
+      data-cartridge={project.id}
+    >
       <a className="mission-skip" href="#mission-content">
         {t('Skip to content', 'Pular para o conteúdo')}
       </a>
