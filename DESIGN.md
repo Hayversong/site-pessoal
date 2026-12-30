@@ -142,3 +142,9 @@ Direção editorial de um acervo de videogames antigos: texto forte e legível, 
 - Seis capas otimizadas em WebP 720×480; fontes e créditos em public/media/cartuchos/README.md.
 - Three.js é carregado por importação dinâmica ao entrar na área visível. Apenas uma cena, sem loop permanente: atualiza com interação, animação, redimensionamento ou chegada de textura; interrompe fora da viewport e quando a aba fica oculta. Fallback CSS com a capa selecionada mantém todas as informações e ações mesmo sem WebGL; respeita prefers-reduced-motion.
 - Navegação por teclado e toque através de botões sem depender do canvas, idioma PT/EN, tema claro/escuro, catálogo estático e links existentes. As páginas de projeto mantêm as rotas e conteúdo com a mesma direção editorial.
+
+### Midnight Cartridge — revisão da direção
+
+A tela inicial agora é a **seleção de cartuchos**, não uma vitrine editorial com o console como decoração. O bloco de apresentação é compacto, a bancada 3D ocupa a maior área, a ficha ativa fica ao lado (abaixo no celular), e a biblioteca permanece imediatamente associada a essa cena. A navegação usa indicação da seção atual e um catálogo alternativo; em telas estreitas os controles não quebram em várias linhas, e selecionar uma capa leva à ficha. O modelo inclui controle próprio com botões e direcional.
+
+Paleta escura de RPGs 16 bits: fundo noite #111827; superfície #19243B; barra #22314E; texto pergaminho #F5EBD8; texto secundário #BBC7DD; seleção e ação âmbar #F4C16C; informação ciano suave #98D4DE. Tema claro: marfim #F4F0E6, texto azul #182743, destaque cobre #89491C, informação #235B6E. Pixelify Sans somente nos rótulos de identidade e títulos; Geist permanece para leitura. Contraste alvo ≥4,5:1 no texto e foco visível; animações apenas para seleção e resposta a interação. Sem novos pacotes ou imagens pesadas.

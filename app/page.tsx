@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, ArrowUp, Code2, BriefcaseBusiness } from 'lucide-react';
 import { LanguageToggle, useTranslation } from '@/components/language';
 import { CartridgeRoom } from '@/components/portfolio/cartridge-room';
@@ -69,6 +69,37 @@ function CatalogRow({ project }: { project: Project }) {
 export default function Home() {
   const t = useTranslation();
   const projects = getProjects(t);
+  const [activeSection, setActiveSection] = useState('cartuchos');
+  useEffect(() => {
+    const ids = ['cartuchos', 'experiencia', 'projetos', 'pesquisa', 'contato'];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const offset =
+        (document.querySelector('.arcade-header')?.getBoundingClientRect()
+          .height ?? 70) + 45;
+      let active = ids[0];
+      for (const id of ids) {
+        if (
+          (document.getElementById(id)?.getBoundingClientRect().top ??
+            Infinity) <= offset
+        )
+          active = id;
+      }
+      setActiveSection(active);
+    };
+    const scroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', scroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('resize', scroll);
+    };
+  }, []);
   useEffect(() => {
     document.title = t(
       'Hayverson Monteiro | Developer and game creator',
@@ -87,11 +118,47 @@ export default function Home() {
             HAY<span>/</span>16 <small>Hayverson Monteiro</small>
           </a>
           <nav aria-label={t('Main navigation', 'Navegação principal')}>
-            <a href="#cartuchos">{t('Collection', 'Coleção')}</a>
-            <a href="#experiencia">{t('Experience', 'Experiência')}</a>
-            <a href="#projetos">{t('Catalog', 'Catálogo')}</a>
-            <a href="#pesquisa">{t('Research', 'Pesquisa')}</a>
-            <a href="#contato">{t('Contact', 'Contato')}</a>
+            <a
+              href="#cartuchos"
+              aria-current={
+                activeSection === 'cartuchos' ? 'location' : undefined
+              }
+            >
+              {t('Cartridges', 'Cartuchos')}
+            </a>
+            <a
+              href="#experiencia"
+              aria-current={
+                activeSection === 'experiencia' ? 'location' : undefined
+              }
+            >
+              <span className="nav-wide">{t('Experience', 'Experiência')}</span>
+              <span className="nav-compact">{t('Profile', 'Perfil')}</span>
+            </a>
+            <a
+              href="#projetos"
+              aria-current={
+                activeSection === 'projetos' ? 'location' : undefined
+              }
+            >
+              {t('Catalog', 'Catálogo')}
+            </a>
+            <a
+              href="#pesquisa"
+              aria-current={
+                activeSection === 'pesquisa' ? 'location' : undefined
+              }
+            >
+              {t('Research', 'Pesquisa')}
+            </a>
+            <a
+              href="#contato"
+              aria-current={
+                activeSection === 'contato' ? 'location' : undefined
+              }
+            >
+              {t('Contact', 'Contato')}
+            </a>
           </nav>
           <div className="arcade-header-controls">
             <ThemeToggle />
@@ -109,9 +176,11 @@ export default function Home() {
           <header className="arcade-section-heading">
             <div>
               <p className="arcade-eyebrow">
-                02 · {t('The player', 'O jogador')}
+                02 · {t('Player profile', 'Ficha do jogador')}
               </p>
-              <h2 id="experience-title">{t('Experience.', 'Experiência.')}</h2>
+              <h2 id="experience-title">
+                {t('Player profile.', 'Experiência.')}
+              </h2>
             </div>
             <p>
               {t(
@@ -171,7 +240,13 @@ export default function Home() {
                 <h3>{t('IT internship', 'Estágio em TI')}</h3>
                 <p>
                   {t(
-                    'Optimised PHP systems through code refactoring and removal of unused code; investigated network routes and permission issues, restoring lab computers’ internet access.',
+                    'Developed a key lending system for UTFPR using PHP and Laravel.',
+                    'Desenvolvi um sistema de empréstimo de chaves para a UTFPR em PHP e Laravel.',
+                  )}
+                </p>
+                <p className="arcade-experience-contribution">
+                  {t(
+                    'Optimised PHP systems through refactoring and removal of unused code; investigated network routes and permission issues, restoring lab computers’ internet access.',
                     'Otimizei sistemas PHP com refatoração e remoção de código morto; investiguei problemas de rota e permissões, restabelecendo o acesso à internet de computadores de laboratório.',
                   )}
                 </p>
@@ -243,7 +318,7 @@ export default function Home() {
           <header className="arcade-section-heading">
             <div>
               <p className="arcade-eyebrow">
-                03 · {t('Game library', 'Biblioteca de jogos')}
+                03 · {t('Project archive', 'Arquivo de projetos')}
               </p>
               <h2 id="catalog-title">
                 {t('Project catalog.', 'Catálogo de projetos.')}

@@ -25,10 +25,9 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
   );
   const choose = (index: number) =>
     setSelected((index + projects.length) % projects.length);
-
-  function chooseFromCover(index: number) {
+  function chooseAndReveal(index: number) {
     choose(index);
-    if (window.matchMedia('(max-width: 760px)').matches) {
+    if (window.matchMedia('(max-width: 900px)').matches) {
       details.current?.scrollIntoView({
         block: 'start',
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -37,206 +36,198 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
       });
     }
   }
-
   return (
-    <>
-      <section
-        className="arcade-hero"
-        id="inicio"
-        aria-labelledby="intro-title"
-      >
-        <div className="arcade-intro">
-          <div className="arcade-serial">
-            <span className="arcade-led" /> HAY / 16 · 2026
-          </div>
+    <section id="inicio" className="game-home" aria-labelledby="intro-title">
+      <header className="game-player">
+        <div>
+          <p className="game-player-id">
+            <span className="arcade-led" /> PLAYER 01 <span>/</span> HAY-16
+          </p>
           <h1 id="intro-title">
-            Hayverson
-            <br />
-            Monteiro<span>.</span>
+            Hayverson Monteiro<span>.</span>
           </h1>
-          <p className="arcade-role">
+          <p className="game-player-role">
             {t(
-              'Developer and game creator.',
-              'Desenvolvedor e criador de jogos.',
+              'Computer Science · Developer & game creator',
+              'Ciência da Computação · Desenvolvedor e criador de jogos',
             )}
-          </p>
-          <p className="arcade-intro-copy">
-            {t(
-              'I build things for the web, experiment with game mechanics and study how systems work. This is my collection of projects.',
-              'Desenvolvo para a web, experimento mecânicas de jogos e estudo como os sistemas funcionam. Esta é minha coleção de projetos.',
-            )}
-          </p>
-          <p className="arcade-location">
-            {t(
-              'Santa Helena, Brazil · Computer Science at UTFPR',
-              'Santa Helena, Brasil · Ciência da Computação na UTFPR',
-            )}
-          </p>
-          <div className="arcade-hero-metric">
-            <strong>
-              20<span>%</span>
-            </strong>
-            <p>
-              {t(
-                'improvement in a benchmark after optimising PHP systems during my UTFPR internship.',
-                'de melhoria em benchmark após otimizar sistemas PHP no estágio da UTFPR.',
-              )}
-            </p>
-          </div>
-          <div className="arcade-hero-actions">
-            <a href="#cartuchos" className="arcade-primary">
-              {t('Browse cartridges', 'Explorar cartuchos')}{' '}
-              <ArrowDown size={17} aria-hidden="true" />
-            </a>
-            <a href="#experiencia" className="arcade-text-link">
-              {t('Experience', 'Experiência')}{' '}
-              <ArrowDown size={15} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-        <div className="arcade-object">
-          <div className="arcade-scene-tag">
-            <span>HAYVISION</span>
-            <span>{t('CARTRIDGE SYSTEM', 'SISTEMA DE CARTUCHOS')}</span>
-          </div>
-          <ArcadeScene
-            entries={entries}
-            selected={selected}
-            onSelect={choose}
-          />
-          <p className="arcade-scene-hint">
-            {t(
-              'Choose a cartridge on the shelf.',
-              'Escolha um cartucho na estante.',
-            )}
-          </p>
-          <div className="arcade-scene-caption" aria-live="polite">
-            <p>
-              <span className="arcade-led" />
-              {t('Now inserted', 'Cartucho inserido')} ·{' '}
-              <strong>{project.title}</strong>
-            </p>
-            <a href="#cartuchos" className="arcade-text-link">
-              {t('Cartridge details', 'Detalhes do cartucho')}{' '}
-              <ArrowDown size={15} aria-hidden="true" />
-            </a>
-          </div>
-          <p className="arcade-scene-description" aria-live="polite">
-            {project.description}{' '}
-            <a href={`/missoes/${project.id}`}>
-              {t('Read more', 'Ler mais')} ↗
-            </a>
           </p>
         </div>
-      </section>
-
-      <section
-        className="arcade-collection"
-        id="cartuchos"
-        aria-labelledby="collection-title"
-      >
-        <header className="arcade-section-heading">
-          <div>
-            <p className="arcade-eyebrow">
-              01 · {t('The hardware shelf', 'A estante de jogos')}
-            </p>
-            <h2 id="collection-title">{t('The collection.', 'A coleção.')}</h2>
-          </div>
+        <div className="game-player-bio">
           <p>
             {t(
-              'Each cartridge is a project. Choose one to load it into the console and read its story.',
-              'Cada cartucho é um projeto. Selecione um para inserir no console e conhecer sua história.',
+              'From the web to the dungeon, I build games, interfaces and systems worth exploring.',
+              'Da web à masmorra, desenvolvo jogos, interfaces e sistemas que valem a pena explorar.',
             )}
           </p>
-        </header>
-        <div className="arcade-collection-grid">
-          <div>
-            <div className="arcade-shelf-nav">
-              <span>
-                {String(selected + 1).padStart(2, '0')} /{' '}
-                {String(projects.length).padStart(2, '0')}
+          <a href="#experiencia" className="game-profile-link">
+            {t('About the developer', 'Conheça o desenvolvedor')}{' '}
+            <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+
+      <section
+        id="cartuchos"
+        className="game-selection"
+        aria-labelledby="collection-title"
+      >
+        <div className="game-deck-bar">
+          <div className="game-deck-brand">
+            <span className="game-deck-square" aria-hidden="true" />
+            <h2 id="collection-title">
+              {t('GAME SELECT', 'SELEÇÃO DE CARTUCHOS')}
+            </h2>
+          </div>
+          <span className="game-deck-serial">
+            {t(
+              `${projects.length} PROJECTS · ONE CONSOLE`,
+              `${projects.length} PROJETOS · UM CONSOLE`,
+            )}
+          </span>
+          <a href="#projetos" className="game-catalog-link">
+            {t('Full catalog', 'Catálogo completo')}{' '}
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="game-deck-body">
+          <div className="game-machine">
+            <div className="game-machine-label">
+              <span>HAYVISION / 16</span>
+              <span className="game-machine-power">
+                <span className="arcade-led" />
+                {t('SYSTEM ON', 'SISTEMA LIGADO')}
               </span>
-              <div>
+            </div>
+            <ArcadeScene
+              entries={entries}
+              selected={selected}
+              onSelect={chooseAndReveal}
+            />
+            <div className="game-machine-instruction">
+              <span>
+                {t(
+                  'Click a cartridge in the scene, or select one below.',
+                  'Clique em um cartucho na cena ou escolha um abaixo.',
+                )}
+              </span>
+              <span>16-BIT / 01</span>
+            </div>
+            <a href="#cartucho-ativo" className="game-machine-current">
+              <span>
+                <span className="arcade-led" />
+                {project.title}
+              </span>
+              {t('View details ↓', 'Ver informações ↓')}
+            </a>
+          </div>
+
+          <div className="game-library">
+            <div className="game-shelf-toolbar">
+              <span>{t('Cartridge library', 'Biblioteca de cartuchos')}</span>
+              <div className="game-shelf-controls">
                 <button
                   type="button"
                   aria-label={t('Previous cartridge', 'Cartucho anterior')}
                   onClick={() => choose(selected - 1)}
                 >
-                  <ArrowLeft size={20} aria-hidden="true" />
+                  <ArrowLeft size={17} aria-hidden="true" />
                 </button>
+                <span aria-live="polite">
+                  {String(selected + 1).padStart(2, '0')} /{' '}
+                  {String(projects.length).padStart(2, '0')}
+                </span>
                 <button
                   type="button"
                   aria-label={t('Next cartridge', 'Próximo cartucho')}
                   onClick={() => choose(selected + 1)}
                 >
-                  <ArrowRight size={20} aria-hidden="true" />
+                  <ArrowRight size={17} aria-hidden="true" />
                 </button>
               </div>
             </div>
             <fieldset
-              className="arcade-covers"
+              className="game-cartridges"
               aria-label={t('Choose a cartridge', 'Escolher cartucho')}
             >
               {projects.map((item, index) => (
                 <button
-                  key={item.id}
                   type="button"
-                  className="arcade-cart"
-                  aria-pressed={selected === index}
+                  key={item.id}
+                  className="game-cartridge"
+                  aria-pressed={index === selected}
                   aria-label={t(
                     `Select ${item.title}`,
                     `Selecionar ${item.title}`,
                   )}
-                  onClick={() => chooseFromCover(index)}
+                  onClick={() => chooseAndReveal(index)}
                 >
-                  <span className="arcade-cart-physical">
+                  <span className="game-cartridge-shell">
                     <img
                       src={`/media/cartuchos/${item.id}.webp`}
                       width={720}
                       height={480}
                       alt=""
-                      loading="lazy"
                       decoding="async"
                     />
-                    <span className="arcade-cart-ribs" aria-hidden="true" />
+                    <span className="game-cartridge-ribs" aria-hidden="true" />
                   </span>
-                  <span className="arcade-cart-name">{item.title}</span>
+                  <span className="game-cartridge-title">
+                    <span
+                      className="game-selected-indicator"
+                      aria-hidden="true"
+                    >
+                      {index === selected ? '▶' : '·'}
+                    </span>
+                    {item.title}
+                  </span>
                 </button>
               ))}
             </fieldset>
           </div>
+
           <article
-            className="arcade-current"
+            id="cartucho-ativo"
+            className="game-active"
             ref={details}
             aria-live="polite"
             aria-atomic="true"
           >
-            <div className="arcade-current-label">
+            <div className="game-active-header">
+              <span>
+                <span className="arcade-led" />
+                {t('CARTRIDGE LOADED', 'CARTUCHO INSERIDO')}
+              </span>
               <span>HAY-{getProjectNumber(project)}</span>
-              <span>{statusLabel(project.status, t)}</span>
             </div>
-            <img
-              key={project.id}
-              className="arcade-current-cover"
-              src={`/media/cartuchos/${project.id}.webp`}
-              width={720}
-              height={480}
-              alt={t(
-                `${project.title} cartridge cover`,
-                `Capa do cartucho de ${project.title}`,
-              )}
-              decoding="async"
-            />
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <ul className="arcade-tech">
-              {project.technologies.map((technology) => (
-                <li key={technology}>{technology}</li>
-              ))}
-            </ul>
-            <div className="arcade-project-actions">
+            <div className="game-active-art">
+              <img
+                key={project.id}
+                src={`/media/cartuchos/${project.id}.webp`}
+                width={720}
+                height={480}
+                alt={t(
+                  `${project.title} cartridge cover`,
+                  `Capa do cartucho de ${project.title}`,
+                )}
+                decoding="async"
+              />
+            </div>
+            <div className="game-active-copy">
+              <p className="game-active-status">
+                {statusLabel(project.status, t)}
+              </p>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <ul className="arcade-tech">
+                {project.technologies.map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="game-active-actions">
               <a href={`/missoes/${project.id}`} className="arcade-primary">
-                {t('Read project', 'Ver projeto')}{' '}
+                {t('Open project', 'Abrir projeto')}{' '}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <ProjectLinks
@@ -244,19 +235,28 @@ export function CartridgeRoom({ projects }: { projects: Project[] }) {
                 className="arcade-link-group"
                 secondary
               />
+              <a
+                className="game-return-link arcade-text-link"
+                href="#cartuchos"
+              >
+                {t('Back to cartridges ↑', 'Voltar aos cartuchos ↑')}
+              </a>
             </div>
-            <a
-              className="arcade-mobile-return arcade-text-link"
-              href="#cartuchos"
-            >
-              {t('Back to cartridges ↑', 'Voltar aos cartuchos ↑')}
-            </a>
           </article>
         </div>
-        <a className="arcade-text-link arcade-catalog-jump" href="#projetos">
-          {t('Browse the complete catalog ↓', 'Ver o catálogo completo ↓')}
-        </a>
+        <div className="game-deck-footer">
+          <span>
+            <span className="arcade-led" />
+            {t('All systems ready', 'Todos os sistemas prontos')}
+          </span>
+          <span>
+            {t(
+              'Explore with keyboard, mouse or touch.',
+              'Explore com teclado, mouse ou toque.',
+            )}
+          </span>
+        </div>
       </section>
-    </>
+    </section>
   );
 }

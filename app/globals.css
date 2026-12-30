@@ -9,6 +9,7 @@
 @import './styles/mission.css';
 @import './styles/adventure.css';
 @import './styles/arcade.css';
+@import './styles/game-menu.css';
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant light (&:is(.light *));

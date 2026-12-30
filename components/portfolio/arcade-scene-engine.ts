@@ -22,19 +22,19 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.28;
+  renderer.toneMappingExposure = 1.15;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   host.append(renderer.domElement);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
-  const target = new THREE.Vector3(0.12, 1.05, 0);
-  const baseCamera = new THREE.Vector3(6.24, 4.76, 10.45);
+  const target = new THREE.Vector3(0.12, 0.94, 0);
+  const baseCamera = new THREE.Vector3(4.7, 4.15, 10.7);
   camera.position.copy(baseCamera);
   camera.lookAt(target);
 
   const ambient = new THREE.HemisphereLight(0xffecd9, 0x5d483b, 2.3);
   scene.add(ambient);
-  const key = new THREE.DirectionalLight(0xffd9ab, 3.4);
+  const key = new THREE.DirectionalLight(0xffd9ab, 3.0);
   key.position.set(-3, 8, 5);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -73,8 +73,8 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     trim = mat(0x706d60, 0.72),
     charcoal = mat(0x242725);
   const glass = mat(0x13231f, 0.28, 0.1);
-  const burgundy = mat(0x773d36, 0.65),
-    wood = mat(0x573a2b, 0.85);
+  const burgundy = mat(0x9c4953, 0.65),
+    wood = mat(0x46444d, 0.85);
   const brass = mat(0xc39a62, 0.42, 0.4),
     black = mat(0x0e1110);
   const led = new THREE.MeshStandardMaterial({
@@ -168,7 +168,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
 
   // Solid wooden bench. Fine grooves are geometry, not an external texture.
   box(scene, 8.55, 0.2, 4.1, wood, 0, -0.16, 0, 0.06);
-  box(scene, 8.48, 0.035, 4.04, mat(0x775039, 0.9), 0, -0.04, 0, 0.025);
+  box(scene, 8.48, 0.035, 4.04, mat(0x514c56, 0.9), 0, -0.04, 0, 0.025);
   box(scene, 8.48, 0.055, 0.045, brass, 0, -0.105, 2.045, 0.012);
   for (let i = 0; i < 5; i++)
     box(
@@ -176,7 +176,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
       8.34,
       0.008,
       0.012,
-      mat(0x593d2e),
+      mat(0x302e39),
       0,
       -0.015,
       -1.48 + i * 0.72,
@@ -254,6 +254,36 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     0.25,
     0.833,
   ).rotation.x = Math.PI / 2;
+
+  // Original 16-bit gamepad: low-profile shell, raised D-pad and two tactile buttons.
+  const pad = new THREE.Group();
+  pad.position.set(-2.15, 0.06, 1.69);
+  pad.rotation.y = -0.12;
+  scene.add(pad);
+  const padNavy = mat(0x273850, 0.62);
+  const padAmber = mat(0xd0a058, 0.54);
+  box(pad, 1.46, 0.14, 0.62, trim, 0, 0.08, 0, 0.115);
+  box(pad, 1.42, 0.1, 0.58, shell, 0, 0.16, 0, 0.1);
+  box(pad, 0.39, 0.06, 0.12, padNavy, -0.39, 0.23, 0, 0.026);
+  box(pad, 0.12, 0.06, 0.39, padNavy, -0.39, 0.23, 0, 0.026);
+  mesh(
+    pad,
+    new THREE.CylinderGeometry(0.09, 0.09, 0.06, 20),
+    burgundy,
+    0.35,
+    0.24,
+    0.075,
+  );
+  mesh(
+    pad,
+    new THREE.CylinderGeometry(0.09, 0.09, 0.06, 20),
+    padAmber,
+    0.53,
+    0.24,
+    -0.095,
+  );
+  box(pad, 0.13, 0.04, 0.05, black, -0.05, 0.23, 0.04, 0.012);
+  box(pad, 0.13, 0.04, 0.05, black, 0.12, 0.23, 0.04, 0.012);
 
   // Little wooden storage rack. Individual labels remain visible in perspective.
   box(scene, 3.68, 0.23, 2.28, wood, -2.35, 0.12, 0.25, 0.075);
@@ -429,7 +459,7 @@ export function createArcadeScene(host: HTMLElement, options: Options) {
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.fov = width / height < 1.25 ? 40 : 34;
+    camera.fov = width / height < 1.25 ? 40 : width / height > 1.6 ? 29 : 34;
     camera.updateProjectionMatrix();
     requestRender();
   }
