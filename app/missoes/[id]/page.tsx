@@ -22,7 +22,7 @@ export async function generateMetadata({
   const project = projects.find((item) => item.id === id);
   if (!project) return {};
 
-  const title = `${project.title} | Mission log | Hayverson Monteiro`;
+  const title = `${project.title} | Project notes | Hayverson Monteiro`;
   return {
     title,
     description: project.description,

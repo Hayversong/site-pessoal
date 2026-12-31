@@ -117,19 +117,52 @@ As três propostas abaixo se baseiam em paletas limitadas dos menus RPG retrô,
 com separação entre tons de interface e estados semânticos. A escolhida é
 **Forja de Latão**, por preservar o calor Brasa com acento menos saturado.
 
-| Papel | Forja de Latão (aplicada) | Cripta ametista (alternativa) | Manuscrito vinho (alternativa) |
-| --- | --- | --- | --- |
-| Fundo escuro | #141210 | #181622 | #1A1216 |
-| Superfície | #211D18 | #292436 | #351E26 |
-| Texto | #F5ECD8 | #F4E8D6 | #F8EAD5 |
-| Destaque | #E5B875 | #E7B56A | #E4BC78 |
-| Borda | #8B6948 | #8779A1 | #A36B75 |
-| Sucesso | #9BC5A0 | #9FC9AC | #A6C99C |
-| Estudo/informação | #B3BDDE | #B7C6E8 | #BCC4E3 |
-| Atenção/erro | #E59186 | #EF9E93 | #F2A39A |
+| Papel             | Forja de Latão (aplicada) | Cripta ametista (alternativa) | Manuscrito vinho (alternativa) |
+| ----------------- | ------------------------- | ----------------------------- | ------------------------------ |
+| Fundo escuro      | #141210                   | #181622                       | #1A1216                        |
+| Superfície        | #211D18                   | #292436                       | #351E26                        |
+| Texto             | #F5ECD8                   | #F4E8D6                       | #F8EAD5                        |
+| Destaque          | #E5B875                   | #E7B56A                       | #E4BC78                        |
+| Borda             | #8B6948                   | #8779A1                       | #A36B75                        |
+| Sucesso           | #9BC5A0                   | #9FC9AC                       | #A6C99C                        |
+| Estudo/informação | #B3BDDE                   | #B7C6E8                       | #BCC4E3                        |
+| Atenção/erro      | #E59186                   | #EF9E93                       | #F2A39A                        |
 
 A alternativa clara aplicada é pergaminho #EBDDCA, superfície #FFF3DD, tinta
 #33251F, cobre #7A421F e borda #8A6745. O destaque escolhido fica na ficha: couro
 #2C211F e placa #432B25 escuros, couro claro #F6E4C8 com placa #65392F; molduras
 em latão #C6A16B / bronze #95652F. Sem brilho ou fundos texturizados. Os estados
 continuam acompanhados de texto, não de cor isolada.
+
+## HAY / 16 — acervo de cartuchos (branch experimental)
+
+Direção editorial de um acervo de videogames antigos: texto forte e legível, uma bancada de madeira com CRT e console modelados em geometria própria, cartuchos com capas distintas, luz quente à frente e fria ao fundo. Paleta escura: #161613, #201f1b, #eee6d5, #e89b65; clara: #f3eee3, #2e2a24, #8f432a. Tipografia Geist, Geist Mono e Georgia na descrição. Sem fundo de grade decorativo, sem excesso de caixas ou brilho neon.
+
+- A coleção e o catálogo tradicional coexistem: selecionar qualquer cartucho, clicar na cena 3D ou usar as setas troca a ficha imediatamente e move o cartucho para a entrada do console. Em telas pequenas, selecionar uma capa leva à ficha, com caminho de volta.
+- Seis capas otimizadas em WebP 720×480; fontes e créditos em public/media/cartuchos/README.md.
+- Three.js é carregado por importação dinâmica ao entrar na área visível. Apenas uma cena, sem loop permanente: atualiza com interação, animação, redimensionamento ou chegada de textura; interrompe fora da viewport e quando a aba fica oculta. Fallback CSS com a capa selecionada mantém todas as informações e ações mesmo sem WebGL; respeita prefers-reduced-motion.
+- Navegação por teclado e toque através de botões sem depender do canvas, idioma PT/EN, tema claro/escuro, catálogo estático e links existentes. As páginas de projeto mantêm as rotas e conteúdo com a mesma direção editorial.
+
+### Midnight Cartridge — revisão da direção
+
+A tela inicial agora é a **seleção de cartuchos**, não uma vitrine editorial com o console como decoração. O bloco de apresentação é compacto, a bancada 3D ocupa a maior área, a ficha ativa fica ao lado (abaixo no celular), e a biblioteca permanece imediatamente associada a essa cena. A navegação usa indicação da seção atual e um catálogo alternativo; em telas estreitas os controles não quebram em várias linhas, e selecionar uma capa leva à ficha. O modelo inclui controle próprio com botões e direcional.
+
+Paleta escura de RPGs 16 bits: fundo noite #111827; superfície #19243B; barra #22314E; texto pergaminho #F5EBD8; texto secundário #BBC7DD; seleção e ação âmbar #F4C16C; informação ciano suave #98D4DE. Tema claro: marfim #F4F0E6, texto azul #182743, destaque cobre #89491C, informação #235B6E. Pixelify Sans somente nos rótulos de identidade e títulos; Geist permanece para leitura. Contraste alvo ≥4,5:1 no texto e foco visível; animações apenas para seleção e resposta a interação. Sem novos pacotes ou imagens pesadas.
+
+### Troca física, CRT e centralidade do console
+
+O cartucho ativo é estado compartilhado entre a estante, cena, catálogo, atalho do cabeçalho e links de retorno das páginas de projeto. O parâmetro `cartucho` permite abrir um cartucho específico; o catálogo continua oferecendo links diretos de leitura.
+
+A troca tem fases ordenadas: escurecimento da TV, ejeção vertical, retorno ao suporte, retirada da nova fita, deslocamento e alinhamento sobre o slot, encaixe, boot HAY/16 e revelação da capa. A luz de energia da TV acompanha o estado. Interrupções retomam as poses reais. A animação não se repete em idle e escolhas fora da tela iniciam ao retornar à bancada; movimento reduzido é instantâneo. O som é opcional e começa desligado: Web Audio sintetiza eventos mecânicos e de energia curtos, sem música, downloads ou reprodução automática. A preferência persiste localmente.
+
+### Acento de cada cartucho e entrada em projeto
+
+Cada fita carrega um acento baseado em sua capa: ouro (DunGenLab), verde suave (Patchnotes), bronze (QuestBoard), cobre (portfólio), azul (GameShelf) e menta (Dungeon Meowster). A troca atualiza somente LED, contorno de seleção, faixa do console, pequenos rótulos e indicador da navegação em 240–300 ms. Texto, estrutura e fundo principal permanecem na paleta Midnight Cartridge. No tema claro, cada acento tem versão escura para contraste. As cores de texto de acento testadas mantêm pelo menos 5,0:1 no claro e 6,6:1 no escuro sobre a barra.
+
+A transição de blocos inspirada na entrada de uma batalha retorna somente na abertura/saída das páginas de projeto, com fechamento e revelação em tom azul-noturno. Ações de catálogo, seleção, rolagem normal e links externos não recebem o efeito. Preferência por movimento reduzido deixa a navegação imediata.
+
+A estante 3D usa duas plataformas sólidas com alturas de apoio 0,47 e 0,96, ranhuras individuais, bordas de retenção e painel traseiro. A posição de repouso das fitas deriva da altura da respectiva prateleira, preservando os pontos de partida e retorno da animação. Isso evita a aparência de peças flutuantes.
+
+### Verificação de desempenho antes da publicação
+
+Geometrias e materiais iguais são compartilhados, e as peças rígidas repetidas usam instâncias sob o mesmo pai, mantendo seleção, sombras e animação. O mapa de sombras só é recalculado quando há movimento das fitas, não durante a movimentação da câmera. Em um teste Chromium com renderização WebGL por software, as chamadas de desenho durante hover caíram de 276 para 68 por quadro (-75,4%), e a renderização inicial de 276 para 126 (-54,3%). A comparação de duas capturas da mesma cena (865×481) registrou diferença de uma unidade em apenas cinco pixels. O resultado mede chamadas de desenho, não FPS no dispositivo final. Foram removidas também 68 regras de CSS sem elementos correspondentes na interface atual (aproximadamente 7 KB não comprimidos). Ao carregar um cartucho pelo catálogo, o foco acompanha a navegação para o console; a instrução é válida também sem WebGL.

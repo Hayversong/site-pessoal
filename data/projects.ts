@@ -113,30 +113,30 @@ function buildProjects(t: Translate): Project[] {
       id: 'portfolio',
       title: t('Personal portfolio', 'Portfólio pessoal'),
       description: t(
-        'A responsive portfolio that documents my progress in a clear, accessible format that’s easy to update.',
-        'Portfólio responsivo criado para transformar minha evolução em uma apresentação clara, acessível e fácil de atualizar.',
+        'HAY / 16 turns my personal portfolio into an interactive collection of game cartridges, with a 3D console, a CRT display and a direct path to each project.',
+        'HAY / 16 transforma meu portfólio em uma coleção interativa de cartuchos, com console 3D, tela CRT e acesso direto às informações de cada projeto.',
       ),
       status: 'No ar',
       repository: 'https://github.com/Hayversong/site-pessoal',
-      demoUrl: 'https://hayversong.vercel.app',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS'],
+      demoUrl: 'https://hayverson.me',
+      technologies: ['React', 'TypeScript', 'Three.js', 'WebGL', 'Web Audio'],
       highlights: [
         t(
-          'Responsive interface with a distinctive visual style',
-          'Interface responsiva com identidade visual própria',
+          'Original 3D console with six cartridge covers and animated project switching',
+          'Console 3D original com seis capas de cartuchos e troca animada de projetos',
         ),
         t(
-          'Projects organized around a typed data source',
-          'Projetos organizados a partir de uma fonte de dados tipada',
+          'Responsive, keyboard-accessible controls and a fallback without WebGL',
+          'Controles responsivos, acessíveis pelo teclado e alternativa sem WebGL',
         ),
         t(
-          'Metadata for search engines and social sharing',
-          'Metadados para SEO e compartilhamento em redes sociais',
+          'Static bilingual pages, deferred 3D loading and optional procedural sound effects',
+          'Páginas estáticas bilíngues, carregamento 3D sob demanda e efeitos sonoros procedurais opcionais',
         ),
       ],
       learning: t(
-        'I practiced building reusable components, designing responsive layouts and making the experience accessible and consistent.',
-        'Pratiquei componentização, responsividade, acessibilidade e construção de uma experiência consistente.',
+        'I explored real-time 3D graphics, interaction state, sound design and accessibility while keeping project content separate from the interface.',
+        'Explorei gráficos 3D em tempo real, estados de interação, design sonoro e acessibilidade, mantendo o conteúdo dos projetos separado da interface.',
       ),
     },
     {

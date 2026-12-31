@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { MissionHeader } from '@/components/mission/mission-header';
 import { MissionMedia } from '@/components/mission/mission-media';
 import { ProjectLinks } from '@/components/portfolio/project-links';
-import { RetroEffects } from '@/components/portfolio/retro-effects';
 import type { CaseStudy } from '@/data/case-studies';
 import {
   getProjectKind,
@@ -31,7 +30,7 @@ export function MissionContent({
   useEffect(() => {
     document.title = [
       project.title,
-      t('Mission log', 'Diário da missão'),
+      t('Project notes', 'Registro do projeto'),
       'Hayverson Monteiro',
     ].join(' | ');
   }, [project.title, t]);
@@ -40,12 +39,14 @@ export function MissionContent({
   const number = getProjectNumber(project);
 
   return (
-    <main className="relative isolate overflow-hidden">
+    <main
+      className="arcade-mission relative isolate overflow-hidden"
+      data-cartridge={project.id}
+    >
       <a className="mission-skip" href="#mission-content">
         {t('Skip to content', 'Pular para o conteúdo')}
       </a>
-      <RetroEffects />
-      <MissionHeader />
+      <MissionHeader projectId={project.id} />
 
       <article
         id="mission-content"
@@ -55,8 +56,15 @@ export function MissionContent({
         style={{ viewTransitionName: `project-${project.id}` }}
       >
         <header className="mission-hero">
+          <img
+            className="mission-cover"
+            width={720}
+            height={480}
+            src={`/media/cartuchos/${project.id}.webp`}
+            alt={t(`${project.title} cover`, `Capa de ${project.title}`)}
+          />
           <p className="rpg-kicker">
-            {t('Mission log', 'Diário da missão')} {number} ·{' '}
+            {t('Project notes', 'Registro do projeto')} {number} ·{' '}
             {getProjectKind(project, t)}
           </p>
           <h1 id="mission-title" className="rpg-title mission-title">
@@ -69,7 +77,7 @@ export function MissionContent({
         <div className="mission-layout">
           <aside
             className="mission-sheet pixel-panel"
-            aria-label={t('Mission details', 'Ficha')}
+            aria-label={t('Project details', 'Ficha técnica')}
           >
             <dl>
               <div>
@@ -85,7 +93,9 @@ export function MissionContent({
                 </dd>
               </div>
               <div>
-                <dt className="quest-label">{t('Items', 'Itens')}</dt>
+                <dt className="quest-label">
+                  {t('Technologies', 'Tecnologias')}
+                </dt>
                 <dd>
                   <ul
                     className="quest-items"
@@ -101,7 +111,7 @@ export function MissionContent({
               </div>
               <div>
                 <dt className="quest-label" data-mark="xp">
-                  {t('Reward', 'Recompensa')}
+                  {t('What I learned', 'O que aprendi')}
                 </dt>
                 <dd className="mission-reward">{project.learning}</dd>
               </div>
@@ -215,7 +225,7 @@ export function MissionContent({
 
         <nav
           className="mission-pager"
-          aria-label={t('Other missions', 'Outras missões')}
+          aria-label={t('Other projects', 'Outros projetos')}
         >
           <a
             href={`/missoes/${previous.id}`}
@@ -223,7 +233,7 @@ export function MissionContent({
             rel="prev"
           >
             <span className="mission-pager-label">
-              {t('◀ Previous mission', '◀ Missão anterior')}
+              {t('← Previous project', '← Projeto anterior')}
             </span>
             {previous.title}
           </a>
@@ -234,7 +244,7 @@ export function MissionContent({
             rel="next"
           >
             <span className="mission-pager-label">
-              {t('Next mission ▶', 'Próxima missão ▶')}
+              {t('Next project →', 'Próximo projeto →')}
             </span>
             {next.title}
           </a>

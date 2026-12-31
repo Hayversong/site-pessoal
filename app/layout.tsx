@@ -1,4 +1,5 @@
 import { LanguageProvider } from '@/components/language';
+import { ProjectTransitions } from '@/components/portfolio/project-transitions';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Pixelify_Sans, Silkscreen } from 'next/font/google';
 import './globals.css';
@@ -27,17 +28,13 @@ const silkscreen = Silkscreen({
   preload: false,
 });
 
-const siteUrl =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://hayversong.vercel.app');
+const siteUrl = process.env.SITE_URL ?? 'https://hayverson.me';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Hayverson Monteiro | Full-stack Developer · Frontend Focus',
+  title: 'Hayverson Monteiro | Developer and game creator',
   description:
-    'Hayverson Monteiro, full-stack developer focused on frontend development. React, TypeScript and Next.js projects with Go and Python backends.',
+    'Explore Hayverson Monteiro’s collection of games, web applications and research in an interactive retro console.',
   icons: {
     icon: '/favicon.svg',
   },
@@ -45,18 +42,18 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Hayverson Monteiro | Full-stack Developer · Frontend Focus',
+    title: 'Hayverson Monteiro | Developer and game creator',
     description:
-      'React, TypeScript and Next.js projects with demos, source code and technical decisions.',
+      'A retro cartridge collection with game development, web projects, source code and technical notes.',
     images: [{ url: '/og.png', width: 1200, height: 630 }],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hayverson Monteiro | Full-stack Developer · Frontend Focus',
+    title: 'Hayverson Monteiro | Developer and game creator',
     description:
-      'React, TypeScript and Next.js projects with demos, source code and technical decisions.',
+      'A retro cartridge collection with game development, web projects, source code and technical notes.',
     images: ['/og.png'],
   },
 };
@@ -80,7 +77,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <ProjectTransitions />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

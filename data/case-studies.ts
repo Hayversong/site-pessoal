@@ -356,24 +356,52 @@ export function getCaseStudy(id: string, t: Translate) {
     portfolio: {
       briefing: [
         t(
-          'This site. I wanted my projects to feel at home in a 16-bit RPG menu while keeping the code and technical decisions easy to find.',
-          'Este site. A ideia era apresentar meus projetos de um jeito que tivesse a minha cara: um menu de RPG de 16 bits, sem perder a clareza para quem só quer ver o código e as decisões.',
+          'HAY / 16 is the evolution of my 16-bit RPG-inspired portfolio into a virtual videogame collection. Each of the six cartridges represents a project and opens its information, code and demo without hiding the traditional project catalog.',
+          'HAY / 16 é a evolução do meu portfólio inspirado nos RPGs de 16 bits para uma coleção virtual de videogames. Cada um dos seis cartuchos representa um projeto e dá acesso às informações, ao código e à demo, sem esconder o catálogo tradicional.',
         ),
         t(
-          'The site is generated at build time and hosted on Vercel. Projects, skills and copy live in typed data files, so updating the portfolio is as simple as editing a list.',
-          'É uma página estática gerada no build e publicada na Vercel. Projetos, competências e textos vêm de arquivos de dados tipados, então atualizar o portfólio é editar uma lista.',
+          'The new design uses an original console and CRT display built with Three.js geometry. Choosing a cartridge triggers an animated eject, insertion and boot sequence; the display and project details follow the same selection. The site uses typed data and pre-rendered bilingual pages.',
+          'A nova identidade usa um console e uma tela CRT originais, construídos com geometria do Three.js. Ao escolher um cartucho, há uma sequência animada de ejeção, inserção e inicialização; a tela e os detalhes acompanham a mesma seleção. O site usa dados tipados e páginas bilíngues pré-renderizadas.',
         ),
       ],
       media: [
         {
-          src: '/media/missoes/portfolio/tela.webp',
+          src: '/media/missoes/portfolio/hay16-desktop.webp',
           alt: t(
-            'Portfolio home page in dark mode with the character sheet and pause menu',
-            'Página inicial do portfólio no tema escuro, com a ficha de personagem e o menu de pausa',
+            'HAY / 16 desktop preview with the QuestBoard cartridge in a 3D console, a CRT display, a shelf of other projects and project information',
+            'Prévia do HAY / 16 no desktop, com o cartucho de QuestBoard inserido no console 3D, tela CRT, estante de projetos e informações do projeto selecionado',
           ),
           caption: t(
-            'The character sheet that opens the site.',
-            'A ficha de personagem que abre o site.',
+            'HAY / 16: the game collection with QuestBoard loaded and optional sound enabled.',
+            'HAY / 16: coleção de videogames com QuestBoard inserido e efeitos sonoros opcionais ligados.',
+          ),
+          width: 1440,
+          height: 1000,
+          shape: 'wide',
+        },
+        {
+          src: '/media/missoes/portfolio/hay16-mobile.webp',
+          alt: t(
+            'HAY / 16 mobile layout with the 3D console and the selected cartridge',
+            'Layout mobile do HAY / 16 com console 3D e cartucho selecionado',
+          ),
+          caption: t(
+            'On smaller screens, the console and cartridge library remain available above the full details.',
+            'Em telas menores, o console e a biblioteca de cartuchos continuam disponíveis antes dos detalhes completos.',
+          ),
+          width: 390,
+          height: 1000,
+          shape: 'phone',
+        },
+        {
+          src: '/media/missoes/portfolio/tela.webp',
+          alt: t(
+            'Earlier RPG-style portfolio home page with the character sheet and pause menu',
+            'Versão anterior do portfólio no estilo RPG, com ficha de personagem e menu de pausa',
+          ),
+          caption: t(
+            'Before HAY / 16: the original character-sheet concept.',
+            'Antes do HAY / 16: o conceito original de ficha de personagem.',
           ),
           width: 1366,
           height: 768,
@@ -382,59 +410,75 @@ export function getCaseStudy(id: string, t: Translate) {
       ],
       decisions: [
         {
-          title: t('Color tokens', 'Paleta como tokens'),
+          title: t(
+            'A console with its own identity',
+            'Um console com identidade própria',
+          ),
           text: t(
-            'The Brasa palette uses OKLCH tokens for light and dark themes. Components have no hardcoded colors. Solid shadows and borders give the interface the depth of pixel art.',
-            'A paleta Brasa fica em tokens OKLCH com versão clara e escura, e nenhum componente usa cor fixa. A profundidade vem de sombras sólidas e bordas, como em pixel art, sem brilho neon.',
+            'The console, CRT, controller, cartridge tray and cartridges are built from Three.js geometry. The six cover images use project screenshots and an original diagram for GameShelf API. Every cartridge uses the same project data as its case study.',
+            'O console, a CRT, o controle, a bandeja e os cartuchos foram construídos com geometria do Three.js. As seis capas usam capturas dos projetos e um diagrama original para GameShelf API. Cada cartucho lê os mesmos dados de projeto que seu estudo de caso.',
           ),
         },
         {
           title: t(
-            'One clock at eight frames per second',
-            'Um relógio de 8 quadros por segundo',
+            'One selection, multiple interactions',
+            'Uma seleção, várias interações',
           ),
           text: t(
-            'Blinking cursors, Brasinha’s walk and the contact NPC share a single clock that runs at eight frames per second and stops when the tab is hidden.',
-            'Cursores que piscam, a Brasinha andando e o NPC do contato usam um único relógio que roda a 8 quadros por segundo e para quando a aba fica escondida, em vez de animações CSS infinitas.',
+            'Clicking a cartridge in the 3D scene, using the directional controls or selecting it in the accessible HTML shelf updates a single project state. The console animates the cartridge swap and CRT boot while the URL remembers the chosen project.',
+            'Clicar no cartucho na cena 3D, usar os controles direcionais ou selecionar na estante HTML acessível atualiza um único estado de projeto. O console anima a troca de cartucho e a inicialização da CRT, e a URL guarda o projeto escolhido.',
           ),
         },
         {
           title: t(
-            'Effects that respect reading preferences',
-            'Efeitos que respeitam quem lê',
+            'Render only when necessary',
+            'Renderizar só quando precisa',
           ),
           text: t(
-            'With prefers-reduced-motion enabled, sparks, transitions and the clock turn off. Hover effects only run on devices with a mouse, and keyboard focus also reveals the ▶ cursor on every link.',
-            'Com prefers-reduced-motion ligado, faíscas, transições e o relógio são desligados. Efeitos de hover só existem em aparelhos com mouse, e todo link mostra o cursor ▶ também no foco do teclado.',
+            'The WebGL engine is imported on demand when its section enters the viewport. Rendering is scheduled for motion, resizing and interaction rather than running a permanent frame loop, and is suspended when the scene is out of view or its tab is hidden.',
+            'O motor WebGL é importado sob demanda quando a seção entra na área visível. A renderização é solicitada para movimento, redimensionamento e interação, em vez de rodar um loop permanente, e é suspensa quando a cena sai de vista ou a aba fica oculta.',
           ),
         },
         {
           title: t(
-            'Keeping content separate from the interface',
-            'Conteúdo separado da interface',
+            'Optional effects and accessible controls',
+            'Efeitos opcionais e controles acessíveis',
           ),
           text: t(
-            'Each project is a typed object in data/projects.ts. Mission logs like this one live in data/case-studies.ts. The build generates pages from these lists.',
-            'Cada projeto é um objeto tipado em data/projects.ts, e os diários como este ficam em data/case-studies.ts. As páginas são geradas no build a partir dessas listas.',
+            'Procedural Web Audio effects reproduce cartridge clicks and the CRT power switch without audio downloads, with sound off by default. Reduced-motion preferences shorten the visual sequence; HTML buttons and a static fallback keep project selection available without WebGL.',
+            'Efeitos procedurais pela Web Audio simulam os cliques dos cartuchos e da energia da CRT sem baixar áudios, com som desligado por padrão. A preferência por movimento reduzido encurta a sequência visual; botões HTML e uma alternativa estática mantêm a seleção disponível sem WebGL.',
+          ),
+        },
+        {
+          title: t(
+            'Content and interface evolve independently',
+            'Conteúdo e interface evoluem separadamente',
+          ),
+          text: t(
+            'Typed project objects and case studies in data/projects.ts and data/case-studies.ts feed the interactive console, catalog and pre-rendered pages. The responsive design has English and Portuguese copy, light and dark themes, and direct links to the case studies.',
+            'Objetos tipados e estudos em data/projects.ts e data/case-studies.ts alimentam o console interativo, o catálogo e as páginas pré-renderizadas. A interface responsiva tem textos em inglês e português, temas claro e escuro e links diretos para os estudos de caso.',
           ),
         },
       ],
       obstacles: [
         {
           title: t(
-            'High idle CPU usage in Firefox',
-            'Firefox gastando CPU parado',
+            'Switching cartridges during an animation',
+            'Trocar o cartucho durante a animação',
           ),
           text: t(
-            'Firefox used 24% to 28% CPU on an idle page because each looping CSS animation triggered a repaint every frame. Switching to the eight-frame clock brought usage down to about 4%.',
-            'Com a página parada, o Firefox usava de 24% a 28% de CPU: cada animação CSS infinita força uma nova pintura a todo quadro. Depois de trocar as animações pelo relógio de 8 quadros, caiu para cerca de 4%.',
+            'Quick successive selections must not teleport cartridges or leave the previous cover on screen. The animation is retimed from the objects’ current positions and the CRT’s current display state so a new selection can interrupt the sequence.',
+            'Seleções rápidas e sucessivas não devem teletransportar cartuchos nem deixar a capa anterior na tela. A animação é recalculada a partir das posições atuais dos objetos e do estado atual da CRT para que uma nova seleção possa interromper a sequência.',
           ),
         },
         {
-          title: t('Missing CRT scanlines', 'Linhas de CRT que não apareciam'),
+          title: t(
+            'A graphics-heavy scene on different devices',
+            'Uma cena gráfica em dispositivos diferentes',
+          ),
           text: t(
-            'Firefox skipped the stripes in a 2px repeating-linear-gradient. Repeating a regular linear-gradient with background-size fixed the scanlines in both browsers.',
-            'O Firefox não desenhava as listras de um repeating-linear-gradient de 2px no filtro de CRT. Um linear-gradient comum repetido com background-size resolveu nos dois navegadores.',
+            'The perspective changes with the viewport, and the raycasting interaction is complemented by touch-friendly, keyboard-accessible HTML cartridge buttons. A scene that is not visible does not need continuous GPU work.',
+            'A perspectiva muda com o tamanho da tela, e a interação por raycasting é complementada por botões HTML fáceis de usar no toque e pelo teclado. Uma cena que não está visível não precisa ocupar a GPU continuamente.',
           ),
         },
       ],

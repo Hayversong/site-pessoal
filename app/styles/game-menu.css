@@ -1,0 +1,947 @@
+/* Midnight Cartridge — RPG save-screen language, without making the portfolio a game itself. */
+html.dark {
+  --arc-bg: #111827;
+  --arc-panel: #19243b;
+  --arc-panel2: #22314e;
+  --arc-text: #f5ebd8;
+  --arc-muted: #bbc7dd;
+  --arc-rule: #465b7a;
+  --arc-accent: #f4c16c;
+  --arc-primary: #f4c16c;
+  --arc-primary-text: #20190f;
+  --arc-shadow: #050a15a8;
+  --game-cyan: #98d4de;
+  --game-stage: #16233b;
+  --game-stage-mid: #314669;
+  --game-deck-edge: #546e95;
+  --game-active-bg: #1b2843;
+}
+html.light {
+  --arc-bg: #f4f0e6;
+  --arc-panel: #e7e3d9;
+  --arc-panel2: #d8e1ee;
+  --arc-text: #182743;
+  --arc-muted: #4e6080;
+  --arc-rule: #9dacbf;
+  --arc-accent: #89491c;
+  --arc-primary: #253b60;
+  --arc-primary-text: #fff6e6;
+  --arc-shadow: #111d3430;
+  --game-cyan: #235b6e;
+  --game-stage: #d0dbe8;
+  --game-stage-mid: #eef0e9;
+  --game-deck-edge: #8c9db4;
+  --game-active-bg: #e6eaf2;
+}
+.arcade-header {
+  border-bottom: 2px solid var(--arc-rule);
+}
+.arcade-brand {
+  color: var(--arc-accent);
+  font-family: var(--font-pixelify), monospace;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.arcade-brand small {
+  color: var(--arc-text);
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 12px;
+}
+.arcade-header nav a {
+  position: relative;
+  padding-inline: 3px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.arcade-header nav a[aria-current='location'] {
+  color: var(--arc-accent);
+}
+.arcade-header nav a[aria-current='location']::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  left: 3px;
+  right: 3px;
+  bottom: 4px;
+  background: var(--arc-accent);
+}
+.arcade-header-controls .pixel-btn:hover {
+  border-color: var(--arc-accent);
+}
+.arcade-section-heading h2,
+.arcade-contact h2 {
+  font-family: var(--font-pixelify), monospace;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 4.25vw, 4.3rem);
+  letter-spacing: -0.035em;
+}
+.arcade-eyebrow {
+  color: var(--game-cyan);
+}
+.arcade-primary {
+  border-radius: 5px;
+  border: 1px solid var(--arc-primary);
+}
+.arcade-primary:hover {
+  background: var(--arc-primary);
+  filter: brightness(1.07);
+}
+.arcade-catalog-row {
+  border-top-color: var(--arc-rule);
+}
+.arcade-contact-links > a:hover,
+.arcade-text-link:hover {
+  color: var(--arc-accent);
+}
+.game-home {
+  padding-block: 28px 62px;
+}
+.game-player {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 40px;
+  margin-bottom: 24px;
+}
+.game-player-id {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--game-cyan);
+  font:
+    600 12px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.065em;
+  margin-bottom: 8px;
+}
+.game-player-id > span:not(.arcade-led) {
+  opacity: 0.62;
+}
+.game-player h1 {
+  color: var(--arc-text);
+  font-size: clamp(2.1rem, 4.2vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  font-weight: 780;
+}
+.game-player h1 span {
+  color: var(--arc-accent);
+}
+.game-player-role {
+  color: var(--arc-muted);
+  font-size: clamp(0.89rem, 1.2vw, 1.08rem);
+  line-height: 1.5;
+  margin-top: 9px;
+  font-weight: 550;
+}
+.game-player-bio {
+  max-width: 37ch;
+  flex-shrink: 0;
+  display: grid;
+  gap: 3px;
+}
+.game-player-bio > p {
+  color: var(--arc-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.game-profile-link,
+.game-catalog-link {
+  color: var(--arc-accent) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--arc-rule);
+}
+.game-profile-link:hover,
+.game-catalog-link:hover {
+  text-decoration-color: var(--arc-accent);
+}
+.game-selection {
+  border: 2px solid var(--game-deck-edge);
+  border-radius: 5px;
+  box-shadow: 0 7px 0 var(--arc-shadow);
+  background: var(--arc-panel);
+  overflow: hidden;
+  scroll-margin-top: 90px;
+}
+.game-deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  background: var(--arc-panel2);
+  padding: 9px clamp(13px, 2vw, 24px);
+  border-bottom: 2px solid var(--game-deck-edge);
+}
+.game-deck-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.game-deck-brand h2 {
+  font:
+    600 clamp(1.15rem, 2.4vw, 2.15rem)/1 var(--font-pixelify),
+    monospace;
+  letter-spacing: 0.015em;
+  color: var(--arc-text);
+}
+.game-deck-square {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--arc-accent);
+  box-shadow: 2px 2px 0 var(--arc-shadow);
+  transform: rotate(45deg);
+}
+.game-deck-serial,
+.game-machine-label,
+.game-machine-instruction,
+.game-deck-footer {
+  font:
+    500 11px/1.4 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--arc-muted);
+}
+.game-deck-serial {
+  color: var(--game-cyan);
+}
+.game-deck-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-areas: 'machine active' 'library active';
+  gap: 0;
+}
+.game-machine {
+  grid-area: machine;
+  position: relative;
+  background: var(--game-stage);
+  background-image: radial-gradient(
+    ellipse at 50% 53%,
+    var(--game-stage-mid) 0,
+    transparent 69%
+  );
+  border-right: 1px solid var(--arc-rule);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.game-machine-label,
+.game-machine-instruction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 17px;
+}
+.game-machine-label > span:first-child {
+  color: var(--arc-text);
+  font-weight: 750;
+}
+.game-machine-power {
+  color: var(--game-cyan);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.game-machine .arcade-scene-frame {
+  aspect-ratio: 1.8;
+  background: none;
+  min-width: 0;
+}
+.game-machine-instruction {
+  padding-top: 0;
+  letter-spacing: 0;
+}
+.game-machine-instruction > span:first-child {
+  color: var(--arc-text);
+}
+.game-machine-instruction > span:last-child {
+  white-space: nowrap;
+}
+.game-library {
+  grid-area: library;
+  padding: 13px 19px 20px;
+  border-top: 1px solid var(--arc-rule);
+  border-right: 1px solid var(--arc-rule);
+  min-width: 0;
+}
+.game-shelf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.game-shelf-toolbar > span {
+  font:
+    600 12px var(--font-geist-mono),
+    monospace;
+  text-transform: uppercase;
+  color: var(--game-cyan);
+  letter-spacing: 0.055em;
+}
+.game-shelf-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--arc-muted);
+  font:
+    550 12px var(--font-geist-mono),
+    monospace;
+}
+.game-shelf-controls button {
+  color: var(--arc-text);
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--arc-rule);
+  background: var(--arc-bg);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.game-shelf-controls button:hover {
+  border-color: var(--arc-accent);
+  color: var(--arc-accent);
+}
+.game-cartridges {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.game-cartridge {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  text-align: left;
+  min-width: 0;
+  padding: 5px 2px;
+  cursor: pointer;
+}
+.game-cartridge-shell {
+  display: block;
+  padding: 5px 5px 10px;
+  position: relative;
+  background: linear-gradient(135deg, #c8c0b1, #8e8c86);
+  border: 1px solid #e3d7be;
+  border-radius: 5px 5px 2px 2px;
+  box-shadow:
+    3px 4px 0 #51545e,
+    5px 7px 6px var(--arc-shadow);
+  transform: rotateX(3deg);
+  transition: transform 180ms ease;
+}
+.game-cartridge-shell > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: 1px;
+}
+.game-cartridge-ribs {
+  position: absolute;
+  height: 3px;
+  bottom: 3px;
+  inset-inline: 15%;
+  background: repeating-linear-gradient(90deg, #55555b 0 3px, #a9a8a2 3px 6px);
+}
+.game-cartridge-title {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--arc-text);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  min-height: 28px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.game-cartridge[aria-pressed='true'] .game-cartridge-shell {
+  outline: 2px solid var(--arc-accent);
+  outline-offset: 3px;
+  transform: translateY(-3px) rotateX(5deg);
+}
+.game-cartridge[aria-pressed='true'] .game-cartridge-title {
+  color: var(--arc-accent);
+}
+.game-selected-indicator {
+  font:
+    700 10px var(--font-geist-mono),
+    monospace;
+}
+@media (hover: hover) {
+  .game-cartridge:hover .game-cartridge-shell {
+    transform: translateY(-5px);
+  }
+}
+.game-active {
+  grid-area: active;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  background: var(--game-active-bg);
+  padding: clamp(16px, 2vw, 26px);
+  scroll-margin-top: 120px;
+}
+.game-active-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  font:
+    600 11px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.035em;
+  color: var(--game-cyan);
+}
+.game-active-header > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.game-active-art {
+  border: 1px solid var(--arc-rule);
+  padding: 5px;
+  background: var(--arc-bg);
+  border-radius: 3px;
+}
+.game-active-art img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  animation: cover-appear 0.25s ease both;
+}
+.game-active-copy {
+  padding-block: 14px 5px;
+}
+.game-active-status {
+  font:
+    550 11px var(--font-geist-mono),
+    monospace;
+  color: var(--game-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.game-active h3 {
+  color: var(--arc-text);
+  font-family: var(--font-pixelify), monospace;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  margin: 7px 0 11px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.game-active-copy > p:not(.game-active-status) {
+  color: var(--arc-muted);
+  line-height: 1.6;
+  font-size: 15px;
+}
+.game-active .arcade-tech {
+  font-size: 11px;
+}
+.game-active-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.game-active-actions .arcade-primary {
+  width: 100%;
+  justify-content: space-between;
+}
+.game-active-actions .arcade-link-group {
+  gap: 4px 13px;
+}
+.game-return-link {
+  display: none;
+}
+.game-deck-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  border-top: 1px solid var(--arc-rule);
+  background: var(--arc-panel2);
+  padding: 10px 17px;
+}
+.game-deck-footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--game-cyan);
+}
+.arcade-research .adventure-grid {
+  color: var(--game-cyan);
+}
+.arcade-mission .mission-title {
+  font-family: var(--font-pixelify), monospace;
+  letter-spacing: -0.025em;
+}
+.arcade-mission .mission-hero .rpg-kicker {
+  color: var(--game-cyan);
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .game-cartridges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .game-machine .arcade-scene-frame {
+    aspect-ratio: 1.45;
+  }
+}
+@media (max-width: 900px) {
+  .game-player {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .game-player-bio {
+    max-width: 55ch;
+  }
+  .game-home {
+    padding-block: 20px 40px;
+  }
+  .game-deck-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'machine' 'library' 'active';
+  }
+  .game-machine,
+  .game-library {
+    border-right: 0;
+  }
+  .game-machine .arcade-scene-frame {
+    aspect-ratio: 1.5;
+  }
+  .game-active {
+    height: auto;
+    border-top: 1px solid var(--arc-rule);
+  }
+  .game-active-art {
+    width: min(100%, 420px);
+  }
+  .game-active-actions {
+    margin-top: 10px;
+  }
+  .game-active-actions .arcade-primary {
+    width: min(100%, 300px);
+  }
+  .game-return-link {
+    display: inline-flex;
+  }
+  .game-cartridges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .game-cartridge-title {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .game-player {
+    gap: 9px;
+  }
+  .game-player h1 {
+    font-size: 2.15rem;
+  }
+  .game-player-role {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .game-player-bio > p {
+    font-size: 14px;
+  }
+  .game-profile-link {
+    min-height: 44px;
+  }
+  .game-deck-bar {
+    gap: 0 10px;
+  }
+  .game-deck-serial {
+    display: none;
+  }
+  .game-catalog-link {
+    font-size: 12px;
+  }
+  .game-machine .arcade-scene-frame {
+    aspect-ratio: 1.34;
+  }
+  .game-machine-label,
+  .game-machine-instruction {
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+  .game-machine-instruction {
+    padding-top: 0;
+  }
+  .game-machine-instruction > span:last-child {
+    display: none;
+  }
+  .game-library {
+    padding: 10px 11px 14px;
+  }
+  .game-shelf-toolbar {
+    flex-wrap: wrap;
+  }
+  .game-shelf-toolbar > span {
+    font-size: 11px;
+  }
+  .game-shelf-controls {
+    gap: 7px;
+  }
+  .game-cartridges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .game-cartridge {
+    padding-inline: 3px;
+  }
+  .game-cartridge-title {
+    font-size: 12px;
+    min-height: 0;
+  }
+  .game-deck-footer {
+    font-size: 10px;
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-cartridge-shell,
+  .game-active-art img {
+    animation: none;
+    transition: none;
+  }
+}
+
+.nav-compact {
+  display: none;
+}
+.game-machine-current {
+  display: none;
+}
+.arcade-experience-contribution {
+  margin-top: 9px;
+}
+@media (max-width: 760px) {
+  .arcade-header nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .arcade-header nav a {
+    padding-inline: 0;
+    font-size: 12px;
+  }
+  .nav-wide {
+    display: none;
+  }
+  .nav-compact {
+    display: inline;
+  }
+}
+@media (max-width: 900px) {
+  .game-machine-current {
+    color: var(--arc-accent) !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--arc-rule);
+  }
+  .game-machine-current > span {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: var(--arc-text);
+    font-weight: 650;
+  }
+  .game-machine-current .arcade-led {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 350px) {
+  .arcade-header nav a {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 901px) {
+  .game-active-art {
+    width: min(100%, 330px);
+  }
+  .game-active-copy > p:not(.game-active-status) {
+    font-size: 14.5px;
+  }
+}
+
+/* The console stays the primary project selector, even outside its opening scene. */
+.sound-toggle,
+.console-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--arc-rule);
+  border-radius: 22px;
+  color: var(--arc-text);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sound-toggle:hover,
+.console-shortcut:hover,
+.sound-toggle[aria-pressed='true'] {
+  border-color: var(--arc-accent);
+  color: var(--arc-accent);
+}
+.console-shortcut span {
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catalog-insert {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  color: var(--arc-primary-text);
+  background: var(--arc-primary);
+  border: 1px solid var(--arc-primary);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.catalog-insert:hover {
+  filter: brightness(1.08);
+}
+.catalog-loaded {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--arc-accent);
+}
+.catalog-loaded .arcade-led {
+  width: 6px;
+  height: 6px;
+}
+.game-fallback-cover {
+  animation: game-fallback-boot 0.65s ease-out both;
+}
+@keyframes game-fallback-boot {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  28% {
+    opacity: 0.1;
+    transform: scaleY(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 1250px) {
+  .console-shortcut span,
+  .sound-toggle span {
+    display: none;
+  }
+  .console-shortcut {
+    min-width: 44px;
+    padding: 8px;
+  }
+  .sound-toggle {
+    min-width: 44px;
+    padding: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .console-shortcut {
+    display: none;
+  }
+  .arcade-header-controls {
+    gap: 5px;
+  }
+  .sound-toggle {
+    width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-fallback-cover {
+    animation: none;
+  }
+}
+.game-machine {
+  scroll-margin-top: 120px;
+}
+.game-machine-summary {
+  display: none;
+}
+@media (max-width: 900px) {
+  .game-machine-summary {
+    display: block;
+    color: var(--arc-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 0 12px 13px;
+  }
+}
+
+.arcade-research .adventure-bsp-steps button[aria-pressed='true'] {
+  color: var(--arc-primary-text);
+  background: var(--arc-primary);
+  border-color: var(--arc-primary);
+}
+
+/* A single restrained accent from each physical label follows the loaded game.
+   Background, main typography, primary actions and layout remain stable. */
+.arcade-portfolio,
+.arcade-mission {
+  --cart-tint: var(--arc-accent);
+}
+html.dark [data-cartridge='dungenlab'] {
+  --cart-tint: #e7bc72;
+}
+html.dark [data-cartridge='patchnotes'] {
+  --cart-tint: #c2dd8d;
+}
+html.dark [data-cartridge='questboard'] {
+  --cart-tint: #e9c18f;
+}
+html.dark [data-cartridge='portfolio'] {
+  --cart-tint: #f2aa78;
+}
+html.dark [data-cartridge='gameshelf-api'] {
+  --cart-tint: #a3c9f2;
+}
+html.dark [data-cartridge='dungeon-meowster'] {
+  --cart-tint: #a7d9b3;
+}
+html.light [data-cartridge='dungenlab'] {
+  --cart-tint: #765018;
+}
+html.light [data-cartridge='patchnotes'] {
+  --cart-tint: #385f2b;
+}
+html.light [data-cartridge='questboard'] {
+  --cart-tint: #78532c;
+}
+html.light [data-cartridge='portfolio'] {
+  --cart-tint: #874421;
+}
+html.light [data-cartridge='gameshelf-api'] {
+  --cart-tint: #30588f;
+}
+html.light [data-cartridge='dungeon-meowster'] {
+  --cart-tint: #32664b;
+}
+.arcade-portfolio .arcade-led,
+.arcade-mission .arcade-led {
+  background: var(--cart-tint);
+  transition: background-color 240ms ease;
+}
+.arcade-header nav a[aria-current='location'] {
+  color: var(--cart-tint);
+  transition: color 240ms ease;
+}
+.arcade-header nav a[aria-current='location']::after {
+  background: var(--cart-tint);
+  transition: background-color 240ms ease;
+}
+.console-shortcut {
+  border-color: color-mix(in srgb, var(--cart-tint), var(--arc-rule) 40%);
+  transition: border-color 240ms ease;
+}
+.game-deck-square {
+  border-color: var(--cart-tint);
+  transition: border-color 240ms ease;
+}
+.game-deck-bar {
+  background-color: color-mix(in srgb, var(--arc-panel2), var(--cart-tint) 5%);
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--game-deck-edge),
+    var(--cart-tint) 28%
+  );
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+.game-active-header,
+.game-active-status {
+  color: var(--cart-tint);
+  transition: color 240ms ease;
+}
+.game-active-art {
+  border-color: color-mix(in srgb, var(--cart-tint), var(--arc-rule) 30%);
+  transition: border-color 240ms ease;
+}
+.game-cartridge-shell {
+  transition:
+    transform 180ms ease,
+    outline-color 240ms ease;
+}
+.game-cartridge[aria-pressed='true'] .game-cartridge-shell {
+  outline-color: var(--cart-tint);
+}
+.game-cartridge[aria-pressed='true'] .game-cartridge-title,
+.catalog-loaded {
+  color: var(--cart-tint);
+  transition: color 240ms ease;
+}
+.arcade-mission .mission-hero .rpg-kicker {
+  color: var(--cart-tint);
+}
+.arcade-mission .mission-cover {
+  border: 1px solid var(--cart-tint);
+}
+
+/* Return of the RPG project-entry wipe, using the new dark slate surface. */
+.warp {
+  --warp-color: #101827;
+}
+.warp i {
+  animation-duration: 160ms;
+  animation-delay: calc(var(--d) * 8ms);
+}
+.warp[data-phase='out'] i {
+  animation-duration: 160ms;
+  animation-delay: calc((var(--max) - var(--d)) * 8ms);
+}
+html[data-warp='arriving'] body::before {
+  background: #101827;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-warp='arriving'] body::before,
+  .warp {
+    display: none !important;
+  }
+  .arcade-portfolio *,
+  .arcade-portfolio *::before,
+  .arcade-portfolio *::after,
+  .arcade-mission * {
+    transition: none !important;
+  }
+}

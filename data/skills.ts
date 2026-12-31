@@ -62,7 +62,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'Back-end',
-    skills: ['Go', 'Python', 'FastAPI', 'APIs REST'],
+    skills: ['PHP', 'Laravel', 'Go', 'Python', 'FastAPI', 'APIs REST'],
   },
   {
     name: 'Dados',
